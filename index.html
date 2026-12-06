@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <script>
-    // Robust cross-origin third-party script error silencer (e.g., from Framer or sandboxed iframe platform)
     window.addEventListener('error', function(e) {
       if (e.message && (e.message.includes('Script error.') || e.message.includes('Unexpected token') || e.message.includes('cross-origin'))) {
         e.stopImmediatePropagation();
@@ -12,16 +11,18 @@
     }, true);
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KRISHNA JHA — Portfolio</title>
-  <meta name="description" content="Krishna Jha — Creative Developer & Designer.">
+  <title>KRISHNA JHA — Software Engineering Portfolio</title>
+  <meta name="description" content="Krishna Jha — Software Engineering student at the University of Mumbai building practical MERN &amp; database-backed applications and growing into backend &amp; cloud engineering.">
+  <meta property="og:title" content="KRISHNA JHA — Software Engineering Portfolio">
+  <meta property="og:description" content="Software engineering student focused on backend development, practical full-stack builds (MERN, MongoDB, PostgreSQL), and growing toward Java, Spring Boot, and cloud systems.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕷</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.0">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4.0">
+
   <style>
-    /* ── Seamless Multi-Section Scroll Flow Structure ── */
+    /* ── Seamless Multi-Section Scroll Flow Structure (Hero Untouched) ── */
     html, body {
       width: 100%;
       height: auto;
@@ -30,7 +31,7 @@
       background: #ebebeb;
       scroll-behavior: auto !important;
     }
-    
+
     #hero-section {
       position: relative;
       width: 100%;
@@ -46,7 +47,6 @@
       z-index: 1;
     }
 
-    /* Page navigation anchors inside hero section */
     .page-nav {
       position: absolute; bottom: 18px; left: 28px;
       z-index: 100; display: flex; gap: 18px;
@@ -58,7 +58,6 @@
     }
     .page-nav a:hover { color: #0a0a0a; }
 
-    /* Scroll hint bouncing arrow */
     .scroll-hint {
       position: absolute;
       bottom: 30px;
@@ -67,7 +66,7 @@
       z-index: 100;
       cursor: pointer;
       color: #0a0a0a;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.15em;
@@ -83,76 +82,70 @@
       60% { transform: translate(-50%, -3px); }
     }
 
-    /* Page section wrappers */
     .scroll-section {
       position: relative;
       width: 100%;
-      background: var(--bg);
     }
   </style>
 </head>
 <body>
 
-  <!-- Page Loader (Uiverse.io by JkHuger, customized for Krishna Jha) -->
-  <div id="page-loader" class="page-loader-overlay">
+  <!-- Page Loader -->
+  <div id="page-loader" class="page-loader-overlay" aria-label="Loading portfolio">
     <main id="loader-container">
       <div class="dots">
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
       </div>
       <div class="dots2">
-        <div class="dot2"></div>
-        <div class="dot2"></div>
-        <div class="dot2"></div>
-        <div class="dot2"></div>
-        <div class="dot2"></div>
-        <div class="dot2"></div>
-        <div class="dot2"></div>
-        <div class="dot2"></div>
-        <div class="dot2"></div>
-        <div class="dot2"></div>
+        <div class="dot2"></div><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div>
+        <div class="dot2"></div><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div><div class="dot2"></div>
       </div>
       <div class="circle"></div>
     </main>
+    <div class="loader-brand-footer">
+      <span class="loader-brand-name">KRISHNA JHA</span>
+      <span class="loader-brand-sep" aria-hidden="true">·</span>
+      <span class="serif-italic loader-brand-italic">Portfolio</span>
+    </div>
+    <div class="loader-track" aria-hidden="true"><div class="loader-track-fill"></div></div>
   </div>
 
 <div class="scroll-container">
 
-  <!-- ── Header (Sticky Global Navbar) ── -->
+  <!-- ── Header (Sticky Architectural Navbar, Appears Post-Hero) ── -->
   <header class="site-header nav-hidden">
     <div class="site-header-inner">
-      <a href="#hero-section" class="logo">KRISHNA JHA</a>
+      <div class="header-brand-wrap">
+        <a href="#hero-section" class="logo">KRISHNA JHA</a>
+        <span class="header-clock mono-meta" id="header-ist-clock" aria-label="Local time in India">IST · --:--</span>
+      </div>
 
       <nav class="header-nav" aria-label="Page links">
-        <a href="#about"          class="header-nav-link"          id="h-about">01 ABOUT</a>
-        <a href="#projects"       class="header-nav-link"          id="h-projects">02 PROJECTS</a>
-        <a href="#leetcode"       class="header-nav-link"          id="h-leetcode">03 CODE</a>
-        <a href="#blog-section"   class="header-nav-link"          id="h-blog">04 BLOG</a>
-        <a href="#contact"        class="header-nav-link"          id="h-contact">05 CONTACT</a>
+        <a href="#about"        class="header-nav-link" id="h-about">01 ABOUT</a>
+        <a href="#projects"     class="header-nav-link" id="h-projects">02 BUILDS</a>
+        <a href="#achievements" class="header-nav-link" id="h-achievements">03 HONORS</a>
+        <a href="#blog-section" class="header-nav-link" id="h-blog">04 WRITING</a>
+        <a href="#contact"      class="header-nav-link" id="h-contact">05 CONTACT</a>
       </nav>
 
-      <nav class="nav-pills" aria-label="Social links">
-        <a href="https://github.com/ikrishnajha21" target="_blank" rel="noopener" class="nav-pill outline" id="nav-github">GITHUB</a>
-        <a href="https://www.linkedin.com/in/krishna-jha-59b969303/" target="_blank" rel="noopener" class="nav-pill filled" id="nav-linkedin">LINKEDIN</a>
-      </nav>
+      <div class="header-actions">
+        <a href="https://github.com/ikrishnajha21" target="_blank" rel="noopener noreferrer" class="header-action-link" id="nav-github">GITHUB</a>
+        <a href="https://leetcode.com/u/krishna217/" target="_blank" rel="noopener noreferrer" class="header-action-link" id="nav-leetcode">LEETCODE</a>
+        <a href="#contact" class="header-action-cta" id="nav-talk">
+          <span>LET'S TALK</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H8M17 7V16"/>
+          </svg>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- ── 1. Hero Section (Untouched layout & same Framer experience) ── -->
+  <!-- ── 1. Hero Section (STRICTLY UNTOUCHED Framer Experience) ── -->
   <section id="hero-section">
-    <!-- Interactive Hero imported directly from Framer -->
     <iframe id="hero" src="https://portfoliokkkk.framer.website/" title="Krishna Jha — Hover Reveal" allow="autoplay; fullscreen" scrolling="no"></iframe>
 
-
-    
     <div class="scroll-hint" onclick="if(lenis) lenis.scrollTo('#about'); else document.querySelector('#about').scrollIntoView({behavior: 'smooth'});">
       <span>SCROLL DOWN</span>
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: bounce 2s infinite;">
@@ -161,92 +154,87 @@
     </div>
   </section>
 
-  <!-- ── 2. About Section (Integrated from about.html) ── -->
-  <div id="about" class="page-shell scroll-section" style="border-top: 1px solid var(--border); padding-top: 60px;">
-    <!-- Page Hero -->
-    <section class="page-hero" aria-label="About heading">
-      <p class="page-label reveal">About</p>
-      <h1 class="page-title reveal reveal-delay-1">
-        THE<br>
-        <span>PERSON</span><br>
-        BEHIND IT
+  <!-- ── 2. About Section (Obsidian Dark Chapter Post-Hero) ── -->
+  <div id="about" class="page-shell scroll-section obsidian-band">
+    <section class="page-hero editorial-hero dark-hero" aria-label="About heading">
+      <div class="editorial-topbar">
+        <span class="page-label mono-meta">01 · ENGINEER PROFILE</span>
+        <span class="mono-meta editorial-coords live-status-wrap"><span class="live-beacon-dot" aria-hidden="true"></span>MUMBAI, IN · <span id="about-ist-clock">--:--:--</span> IST</span>
+      </div>
+      <h1 class="page-title display-headline">
+        BACKEND<br>
+        <span class="serif-italic">Driven,</span><br>
+        BUILT TO SCALE
       </h1>
+      <p class="hero-subline">
+        Software engineering student at the University of Mumbai — building <span class="serif-italic">practical</span> full-stack systems &amp; growing toward cloud engineering.
+      </p>
     </section>
 
-    <!-- Bio & Image -->
-    <section class="section" aria-label="Biography">
+    <!-- Bio & Interactive Globe Split -->
+    <section class="section dark-section" aria-label="Biography">
       <div class="about-grid">
 
-        <!-- Left: Text -->
-        <div>
-          <div class="about-number reveal">KJ</div>
-
-          <p class="bio-text reveal reveal-delay-1">
-            Hey, I'm <strong>Krishna Jha</strong> — a creative developer and designer
-            based in <strong>India</strong>. I'm passionate about the intersection of
-            design and engineering, building web experiences that feel
-            <strong>alive, fast, and polished</strong>.
+        <!-- Left: Scrubbed Manifesto + Fact Ledger + 3-Column Stack -->
+        <div class="about-left-col">
+          <p class="bio-text scrub-manifesto" id="bio-p1">
+            I'm <strong>Krishna Jha</strong>, an engineering undergraduate at the <strong class="word-accent">University of Mumbai (2025–2029)</strong>, focused on backend development, practical software, and learning by building.
           </p>
-          <p class="bio-text reveal reveal-delay-2" style="margin-top:20px;">
-            From pixel-perfect UI to performant animations, I care deeply about
-            every detail. I draw inspiration from motion design, film, and
-            architecture — believing that the best digital products feel like
-            extensions of the physical world.
+          <p class="bio-text scrub-manifesto" id="bio-p2" style="margin-top: 18px;">
+            I have hands-on experience shipping full-stack apps with the <em class="serif-italic">MERN stack,</em> MongoDB, and PostgreSQL — and I'm actively expanding into Java, Spring Boot, Linux, Docker, and cloud engineering alongside freelance work &amp; CSI ACE.
           </p>
 
-          <div class="fact-table reveal reveal-delay-3" role="table" aria-label="About facts">
+          <!-- Crisp Hairline Fact Ledger -->
+          <div class="fact-table" role="table" aria-label="About facts">
             <div class="fact-row">
-              <span class="fact-key">Based in</span>
-              <span class="fact-val">India</span>
+              <span class="fact-key mono-meta">Education</span>
+              <span class="fact-val">University of Mumbai (2025–2029)</span>
             </div>
             <div class="fact-row">
-              <span class="fact-key">Focus</span>
-              <span class="fact-val">Frontend · UI/UX · Motion</span>
+              <span class="fact-key mono-meta">Primary Focus</span>
+              <span class="fact-val">Backend Engineering · Full-Stack (MERN)</span>
             </div>
             <div class="fact-row">
-              <span class="fact-key">Available for</span>
-              <span class="fact-val">Freelance & Full-time</span>
+              <span class="fact-key mono-meta">Actively Learning</span>
+              <span class="fact-val">Java · Spring Boot · Cloud &amp; Docker</span>
             </div>
             <div class="fact-row">
-              <span class="fact-key">Experience</span>
-              <span class="fact-val">3+ Years</span>
+              <span class="fact-key mono-meta">Community &amp; Work</span>
+              <span class="fact-val">Freelance Developer (2025–) · CSI ACE</span>
             </div>
           </div>
 
-          <!-- Skills -->
-          <div class="skills-wrap reveal reveal-delay-4">
-            <span class="skill-tag">HTML5</span>
-            <span class="skill-tag">CSS3</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">Next.js</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">TypeScript</span>
-            <span class="skill-tag">Figma</span>
-            <span class="skill-tag">Framer</span>
-            <span class="skill-tag">GSAP</span>
-            <span class="skill-tag">Three.js</span>
-            <span class="skill-tag">WebGL</span>
+          <!-- Technical Stack (Honest Built vs Learning Matrix) -->
+          <div class="arsenal-block">
+            <div class="mono-meta section-index-label">TECHNICAL SKILLS &amp; DIRECTION</div>
+            <div class="arsenal-grid">
+              <div class="arsenal-group">
+                <h3 class="arsenal-cat mono-meta">What I Build With</h3>
+                <p class="arsenal-items">JavaScript · React.js · Node.js · Express.js · MongoDB · PostgreSQL · REST APIs · Git</p>
+              </div>
+              <div class="arsenal-group">
+                <h3 class="arsenal-cat mono-meta">Currently Learning</h3>
+                <p class="arsenal-items">Java · Spring Boot · Backend Architecture · Cloud Services · Linux · Docker</p>
+              </div>
+              <div class="arsenal-group">
+                <h3 class="arsenal-cat mono-meta">Core Fundamentals</h3>
+                <p class="arsenal-items">Data Structures &amp; Algorithms · DBMS · OOP · API Design · Problem-Solving</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Right: Image -->
-        <div class="about-image-col reveal reveal-delay-1">
-          <div class="about-img-frame" id="aboutImgFrame">
-            <img
-              src="https://framerusercontent.com/images/jn3m32cwp8FMbhBSp3AxbdjaPE4.png"
-              alt="Krishna Jha portrait"
-              loading="lazy"
-              onerror="this.src='assets/images/portrait.jpg'"
-            >
-            <div class="about-img-reveal" id="aboutImgReveal" aria-hidden="true">
-              <img
-                src="https://framerusercontent.com/images/jn3m32cwp8FMbhBSp3AxbdjaPE4.png"
-                alt=""
-                loading="lazy"
-                onerror="this.src='assets/images/portrait.jpg'"
-                style="width:100%;height:100%;object-fit:cover;object-position:top center;"
-              >
+        <!-- Right (Sticky): Standalone Interactive 3D Drag Globe -->
+        <div class="about-visual-col">
+          <div class="globe-panel">
+            <div class="globe-meta-bar">
+              <span class="mono-meta">MUMBAI, IN · 19.0760° N · 72.8777° E</span>
+              <button type="button" class="globe-recenter-btn mono-meta" id="globe-recenter-btn" title="Recenter globe on Mumbai">DRAG GLOBE ↻</button>
+            </div>
+            <div class="globe-container" id="interactive-globe" aria-label="Interactive 3D wireframe globe — drag to rotate"></div>
+            <div class="globe-footer-bar">
+              <span class="mono-meta tabular-num" id="globe-coords-readout">AZIMUTH 000° · TILT +019°</span>
+              <span class="mono-meta">UTC +05:30 · WORLDWIDE</span>
             </div>
           </div>
         </div>
@@ -254,278 +242,357 @@
       </div>
     </section>
 
-    <!-- Experience -->
-    <section class="section" aria-label="Experience" style="border-top: 1px solid var(--border); padding-top: 80px; padding-bottom: 80px;">
-      <p class="section-label reveal">Experience</p>
-      <h2 class="section-title reveal">WHERE I<span class="quote-fallback">'</span>VE<br>WORKED</h2>
+    <!-- Engineering Milestones Counter Strip -->
+    <section class="section dark-section metrics-marvels-section" aria-label="Key milestones">
+      <div class="metrics-header-row">
+        <span class="mono-meta">TRACK RECORD &amp; SNAPSHOT</span>
+        <span class="mono-meta">EDUCATION · HACKATHONS · BUILDS</span>
+      </div>
+      <div class="metrics-marvels-grid">
+        <div class="metric-cell">
+          <div class="metric-value tabular-num"><span class="count-up" data-target="4">4</span><span class="metric-suffix">th / 68</span></div>
+          <div class="metric-label">SIH 2026 Internal Round</div>
+          <div class="metric-sub mono-meta">Team SafeYatra · Atharva College</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value tabular-num"><span class="count-up" data-target="7">7</span><span class="metric-suffix">+</span></div>
+          <div class="metric-label">Builds &amp; Prototypes</div>
+          <div class="metric-sub mono-meta">MERN · APIs · AI &amp; Data</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value tabular-num">2025<span class="metric-suffix">–29</span></div>
+          <div class="metric-label">Engineering Undergrad</div>
+          <div class="metric-sub mono-meta">University of Mumbai</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value tabular-num">CSI<span class="metric-suffix"> ACE</span></div>
+          <div class="metric-label">Technical Member</div>
+          <div class="metric-sub mono-meta">Since June 2026 · Workshops</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Experience Timeline -->
+    <section class="section dark-section timeline-section" aria-label="Education and Experience">
+      <div class="editorial-split-head">
+        <div>
+          <span class="mono-meta section-index-label">EDUCATION &amp; EXPERIENCE</span>
+          <h2 class="section-title">WHERE I<span class="quote-fallback">'</span>M <span class="serif-italic">Growing</span></h2>
+        </div>
+        <p class="section-aside">Applying computer science fundamentals to real software builds, client work &amp; technical community.</p>
+      </div>
 
       <div class="timeline">
-
-        <article class="timeline-item reveal" id="exp-1">
-          <span class="timeline-date">2024 — PRESENT</span>
-          <div>
-            <h3 class="timeline-role">FRONTEND DEVELOPER</h3>
-            <p class="timeline-company">FREELANCE / INDEPENDENT</p>
+        <article class="timeline-item" id="exp-1">
+          <span class="timeline-date mono-meta">SINCE 2025</span>
+          <div class="timeline-body">
+            <div class="timeline-title-row">
+              <h3 class="timeline-role">FREELANCE DEVELOPER</h3>
+              <span class="timeline-company mono-meta">INDEPENDENT · MUMBAI</span>
+            </div>
             <p class="timeline-desc">
-              Building custom web experiences for clients worldwide. Specialising in
-              interactive, animation-rich frontends with a focus on performance and
-              accessibility.
+              Designing and shipping practical full-stack web applications, REST APIs, and database-backed workflows directly aligned with real project requirements.
             </p>
           </div>
         </article>
 
+        <article class="timeline-item" id="exp-2">
+          <span class="timeline-date mono-meta">SINCE JUNE 2026</span>
+          <div class="timeline-body">
+            <div class="timeline-title-row">
+              <h3 class="timeline-role">TECHNICAL MEMBER · CSI</h3>
+              <span class="timeline-company mono-meta">ATHARVA COLLEGE OF ENGINEERING</span>
+            </div>
+            <p class="timeline-desc">
+              Active Technical Member of the Computer Society of India chapter — participating in workshops and peer sessions across Git, web development, React Native, and DSA.
+            </p>
+          </div>
+        </article>
+
+        <article class="timeline-item" id="exp-3">
+          <span class="timeline-date mono-meta">2025 — 2029</span>
+          <div class="timeline-body">
+            <div class="timeline-title-row">
+              <h3 class="timeline-role">UNDERGRADUATE ENGINEERING STUDENT</h3>
+              <span class="timeline-company mono-meta">UNIVERSITY OF MUMBAI</span>
+            </div>
+            <p class="timeline-desc">
+              Developing strong engineering foundations across Data Structures &amp; Algorithms, DBMS, OOP, and backend system design while advancing toward Java, Spring Boot, and cloud deployment.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
   </div>
 
-  <!-- Oversized Scroll-Reveal Headline — Made in Evolve-inspired transition beat -->
-  <section class="scroll-headline-section" id="philosophy-highlight-section" aria-label="Philosophy highlight">
-    <div class="scroll-headline-container">
-      <div class="scroll-headline-words">
-        <span class="headline-word">BUILDING</span>
-        <span class="headline-word">EXPERIENCES</span>
-        <span class="headline-word">THAT</span>
-        <span class="headline-word">FEEL</span>
-        <span class="headline-word">ALIVE,</span>
-        <span class="headline-word">FAST,</span>
-        <span class="headline-word">AND</span>
-        <span class="headline-word">POLISHED.</span>
+  <!-- ── Light Alabaster Kinetic Manifesto Interlude ── -->
+  <section class="scroll-headline-section editorial-light" id="philosophy-highlight-section" aria-label="Philosophy highlight">
+    <div class="obsidian-band-inner">
+      <div class="mono-meta obsidian-eyebrow">ENGINEERING MINDSET · LEARN BY BUILDING</div>
+      <div class="scroll-headline-container">
+        <div class="scroll-headline-words">
+          <span class="headline-word">LEARN</span>
+          <span class="headline-word">BY</span>
+          <span class="headline-word serif-italic accent-red">BUILDING,</span>
+          <span class="headline-word">SCALE</span>
+          <span class="headline-word">INTO</span>
+          <span class="headline-word">BACKEND</span>
+          <span class="headline-word">&amp;</span>
+          <span class="headline-word serif-italic accent-red">CLOUD.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Velocity-Linked Dual Marquee Ribbons -->
+    <div class="scroll-motif-container light-motif" id="scroll-motif-1" aria-hidden="true">
+      <div class="scroll-motif-track">
+        <div class="scroll-motif-text">BACKEND DEVELOPMENT — MERN FULL-STACK — MONGODB &amp; POSTGRESQL — REST APIS — JAVA &amp; SPRING BOOT (LEARNING) — &nbsp;</div>
+        <div class="scroll-motif-text">BACKEND DEVELOPMENT — MERN FULL-STACK — MONGODB &amp; POSTGRESQL — REST APIS — JAVA &amp; SPRING BOOT (LEARNING) — &nbsp;</div>
+      </div>
+    </div>
+    <div class="scroll-motif-container light-motif" id="scroll-motif-2" aria-hidden="true">
+      <div class="scroll-motif-track">
+        <div class="scroll-motif-text">UNIVERSITY OF MUMBAI — SIH 2026 TOP 4/68 — TCS YUVAi FINALIST — ISRO HACKATHON — LINUX &amp; DOCKER — CSI ACE — &nbsp;</div>
+        <div class="scroll-motif-text">UNIVERSITY OF MUMBAI — SIH 2026 TOP 4/68 — TCS YUVAi FINALIST — ISRO HACKATHON — LINUX &amp; DOCKER — CSI ACE — &nbsp;</div>
       </div>
     </div>
   </section>
 
-  <!-- Signature Scroll Motif Strip 1 — Dumeme-inspired ambient texture -->
-  <div class="scroll-motif-container" id="scroll-motif-1" aria-hidden="true">
-    <div class="scroll-motif-track">
-      <div class="scroll-motif-text">DEVELOPER — DESIGNER — CREATIVE — CODER — MOTION — BRAND — DEVELOPER — DESIGNER — CREATIVE — CODER — MOTION — BRAND — DEVELOPER — DESIGNER — CREATIVE — CODER — MOTION — BRAND — &nbsp;</div>
-      <div class="scroll-motif-text">DEVELOPER — DESIGNER — CREATIVE — CODER — MOTION — BRAND — DEVELOPER — DESIGNER — CREATIVE — CODER — MOTION — BRAND — DEVELOPER — DESIGNER — CREATIVE — CODER — MOTION — BRAND — &nbsp;</div>
-    </div>
-  </div>
-
-  <!-- ── 3. Projects Section (Integrated from projects.html) ── -->
-  <div id="projects" class="page-shell scroll-section" style="border-top: 1px solid var(--border); padding-top: 60px;">
-    <!-- Page Hero -->
-    <section class="page-hero" aria-label="Projects heading">
-      <p class="page-label reveal">Portfolio</p>
-      <h1 class="page-title reveal reveal-delay-1">
-        WHAT<br>
-        I<span class="quote-fallback">'</span>VE<br>
-        <span>BUILT</span>
+  <!-- ── 3. Selected Works (Obsidian Showcase) & Capabilities + Achievements (Light Chapter) ── -->
+  <div id="projects" class="page-shell scroll-section obsidian-band">
+    <section class="page-hero editorial-hero dark-hero" aria-label="Projects heading">
+      <div class="editorial-topbar">
+        <span class="page-label mono-meta">02 · PROJECTS &amp; PROTOTYPES</span>
+        <span class="mono-meta">2025 — 2026 · 07 BUILDS</span>
+      </div>
+      <h1 class="page-title display-headline">
+        ENGINEERED<br>
+        <span class="serif-italic">Builds</span>
       </h1>
+      <p class="hero-subline">
+        Practical full-stack apps, algorithmic platforms &amp; hackathon <span class="serif-italic">prototypes</span> across health-tech, climate &amp; security.
+      </p>
     </section>
 
-    <!-- Featured Projects -->
-    <section class="section" aria-label="Featured projects">
-      <p class="section-label reveal">Featured</p>
+    <!-- Featured Showcase Bento Grid (Top 4 Projects) -->
+    <section class="section dark-section" aria-label="Featured projects">
+      <div class="editorial-split-head" style="margin-bottom: 32px;">
+        <span class="mono-meta section-index-label">SPOTLIGHT BUILDS &amp; HACKATHON PROTOTYPES</span>
+        <span class="mono-meta">CLICK ANY BUILD TO LAUNCH ↗</span>
+      </div>
 
-      <div class="featured-grid">
+      <div class="featured-bento-grid">
 
-        <article class="featured-card reveal" id="feat-1" role="article" aria-label="Project: Arogya-Flow" onclick="window.open('https://arogyaflow.ai.studio', '_blank');">
+        <article class="featured-card bento-wide" id="feat-1" role="article" aria-label="Project: Arogya-Flow" onclick="window.open('https://arogyaflow.ai.studio', '_blank');">
           <img
             src="assets/images/arogya-flow-featured.jpg"
             alt="Arogya-Flow — intelligent blood bank system"
             loading="lazy"
-            referrerPolicy="no-referrer"
-            onerror="this.src='src/assets/images/arogya_flow_featured.png'"
           >
+          <div class="featured-scrim"></div>
           <div class="feat-arrow" aria-hidden="true">
-            <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-              <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="20" height="20">
+              <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </div>
           <div class="featured-card-content">
-            <p class="feat-year">2026</p>
+            <p class="feat-meta mono-meta">01 · 2026 · LIVE APP · MERN · NODE.JS</p>
             <h2 class="feat-title">AROGYA-FLOW</h2>
-            <div class="feat-tags">
-              <span class="feat-tag">Health-Tech</span>
-              <span class="feat-tag">Real-Time</span>
-              <span class="feat-tag">Node.js</span>
-            </div>
+            <p class="feat-subtitle">Real-time blood bank platform matching critical hospital demand with active donor networks through structured backend workflows.</p>
+            <span class="feat-launch-cue mono-meta" aria-hidden="true">OPEN BUILD ↗</span>
           </div>
         </article>
 
-        <article class="featured-card reveal reveal-delay-1" id="feat-2" role="article" aria-label="Project: Project Darkyn" onclick="window.open('https://projectdarkyn.ai.studio', '_blank');" style="cursor: pointer;">
+        <article class="featured-card" id="feat-2" role="article" aria-label="Project: Project Darkyn" onclick="window.open('https://projectdarkyn.ai.studio', '_blank');">
           <img
             src="assets/images/project-darkyn-featured.jpg"
             alt="Project Darkyn — tactical defense deck and cybersecurity intelligence suite"
             loading="lazy"
-            onerror="this.src='src/assets/images/project_darkyn_featured.png'"
           >
+          <div class="featured-scrim"></div>
           <div class="feat-arrow" aria-hidden="true">
-            <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-              <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="20" height="20">
+              <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </div>
           <div class="featured-card-content">
-            <p class="feat-year">2026</p>
+            <p class="feat-meta mono-meta">02 · 2026 · LIVE APP · SECURITY DECK · REACT</p>
             <h2 class="feat-title">PROJECTDARKYN</h2>
-            <div class="feat-tags">
-              <span class="feat-tag">Cybersecurity</span>
-              <span class="feat-tag">Tactical Deck</span>
-              <span class="feat-tag">React</span>
-            </div>
+            <p class="feat-subtitle">Cybersecurity intelligence and tactical command interface displaying structured telemetry and node status.</p>
+            <span class="feat-launch-cue mono-meta" aria-hidden="true">OPEN BUILD ↗</span>
+          </div>
+        </article>
+
+        <article class="featured-card" id="feat-3" role="article" aria-label="Project: DSALY" onclick="window.open('https://dsaly.netlify.app/', '_blank');">
+          <img
+            src="assets/images/dsaly-featured.jpg"
+            alt="DSALY — Interactive LeetCode Replica and DSA Practice Platform"
+            loading="lazy"
+          >
+          <div class="featured-scrim"></div>
+          <div class="feat-arrow" aria-hidden="true">
+            <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="20" height="20">
+              <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="featured-card-content">
+            <p class="feat-meta mono-meta">03 · 2026 · LIVE PLATFORM · DSA &amp; CODE RUNNER</p>
+            <h2 class="feat-title">DSALY</h2>
+            <p class="feat-subtitle">LeetCode-style algorithm practice platform featuring curated DSA tracks, automated test execution, and streak tracking.</p>
+            <span class="feat-launch-cue mono-meta" aria-hidden="true">LAUNCH PLATFORM ↗</span>
+          </div>
+        </article>
+
+        <article class="featured-card bento-wide" id="feat-4" role="article" aria-label="Project: INDIATWIN Climate Digital Twin" onclick="window.open('https://remix-india-climate-digital-twin-422592704561.asia-east1.run.app', '_blank');">
+          <img
+            src="assets/images/india-climate-featured.jpg"
+            alt="INDIATWIN — India Climate Digital Twin hackathon prototype"
+            loading="lazy"
+          >
+          <div class="featured-scrim"></div>
+          <div class="feat-arrow" aria-hidden="true">
+            <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="20" height="20">
+              <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="featured-card-content">
+            <p class="feat-meta mono-meta">04 · 2026 · ISRO HACKATHON PROTOTYPE · TEAM 404-NOT FOUND</p>
+            <h2 class="feat-title">INDIATWIN · CLIMATE DIGITAL TWIN</h2>
+            <p class="feat-subtitle">Hackathon prototype built for ISRO Bharatiya Antariksh Hackathon 2026 exploring satellite telemetry and climate analysis.</p>
+            <span class="feat-launch-cue mono-meta" aria-hidden="true">OPEN PROTOTYPE ↗</span>
           </div>
         </article>
 
       </div>
 
-      <!-- All Projects List -->
-      <p class="section-label reveal" style="margin-bottom:24px; margin-top: 80px;">All Projects</p>
-
-      <!-- Filter Row -->
-      <div class="filter-row reveal reveal-delay-1" role="group" aria-label="Project filters">
-        <button class="filter-btn active" data-filter="all"        id="filter-all">All</button>
-        <button class="filter-btn"        data-filter="frontend"   id="filter-frontend">Frontend</button>
-        <button class="filter-btn"        data-filter="design"     id="filter-design">Design</button>
-        <button class="filter-btn"        data-filter="fullstack"  id="filter-fullstack">Full-Stack</button>
-        <button class="filter-btn"        data-filter="motion"     id="filter-motion">Motion</button>
+      <!-- Complete Filterable Project Index -->
+      <div class="index-toolbar">
+        <span class="mono-meta section-index-label">COMPLETE PROJECT ARCHIVE</span>
+        <div class="filter-row" role="group" aria-label="Project filters">
+          <button class="filter-btn active" data-filter="all"       id="filter-all">All</button>
+          <button class="filter-btn"        data-filter="fullstack" id="filter-fullstack">Full-Stack</button>
+          <button class="filter-btn"        data-filter="backend"   id="filter-backend">Backend &amp; API</button>
+          <button class="filter-btn"        data-filter="hackathon" id="filter-hackathon">Hackathon</button>
+          <button class="filter-btn"        data-filter="ai"        id="filter-ai">AI &amp; ML</button>
+        </div>
       </div>
 
       <div class="project-list" id="project-list">
 
-        <article class="project-item reveal" data-cat="fullstack frontend" id="proj-1" onclick="window.open('https://arogyaflow.ai.studio', '_blank');">
-          <span class="proj-num">01</span>
+        <article class="project-item" data-cat="fullstack backend" id="proj-1" onclick="window.open('https://arogyaflow.ai.studio', '_blank');">
+          <span class="proj-num mono-meta">01</span>
           <div class="proj-main">
             <h2 class="proj-name">AROGYA-FLOW</h2>
-            <p class="proj-cat">Real-time Blood Bank · Health-tech</p>
-            <p class="proj-desc" style="font-size: 14px; margin-top: 8px; color: var(--text-muted); max-width: 550px; line-height: 1.5;">An intelligent blood bank infrastructure matching hospital demand with active donors in real-time, inspired by modern health-tech design systems.</p>
+            <p class="proj-cat mono-meta">Live App · Health-Tech · Node.js &amp; REST APIs</p>
+            <p class="proj-desc">Full-stack blood bank coordination app matching hospital requests with available donors through real-time backend state and inventory updates.</p>
           </div>
           <div class="proj-right">
-            <div class="proj-tags">
-              <span>Health-Tech</span>
-              <span>Real-Time</span>
-              <span>Node.js</span>
-            </div>
+            <span class="proj-meta-inline mono-meta">Node.js · Real-Time · Full-Stack</span>
             <span class="proj-arrow">
-              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
+                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
             </span>
           </div>
         </article>
 
-        <article class="project-item reveal reveal-delay-1" data-cat="fullstack design" id="proj-2" onclick="window.open('https://projectdarkyn.ai.studio', '_blank');">
-          <span class="proj-num">02</span>
+        <article class="project-item" data-cat="fullstack" id="proj-2" onclick="window.open('https://projectdarkyn.ai.studio', '_blank');">
+          <span class="proj-num mono-meta">02</span>
           <div class="proj-main">
             <h2 class="proj-name">PROJECTDARKYN</h2>
-            <p class="proj-cat">Cybersecurity · Tactical Deck · React</p>
-            <p class="proj-desc" style="font-size: 14px; margin-top: 8px; color: var(--text-muted); max-width: 550px; line-height: 1.5;">This project is Darkyn Cores, a highly polished, terminal-inspired tactical defense deck and cybersecurity intelligence suite styled after the Dark Knight's legendary command systems.</p>
+            <p class="proj-cat mono-meta">Live App · Cybersecurity · React</p>
+            <p class="proj-desc">Terminal-inspired cybersecurity intelligence platform structured around modular command workflows and live defensive telemetry views.</p>
           </div>
           <div class="proj-right">
-            <div class="proj-tags">
-              <span>Cybersecurity</span>
-              <span>Tactical Deck</span>
-              <span>React</span>
-            </div>
+            <span class="proj-meta-inline mono-meta">Cybersecurity · Telemetry · React</span>
             <span class="proj-arrow">
-              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
+                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
             </span>
           </div>
         </article>
 
-        <article class="project-item reveal reveal-delay-2" data-cat="fullstack frontend" id="proj-4" onclick="window.open('https://dsaly.netlify.app/', '_blank');">
-          <span class="proj-num">03</span>
+        <article class="project-item" data-cat="fullstack backend" id="proj-4" onclick="window.open('https://dsaly.netlify.app/', '_blank');">
+          <span class="proj-num mono-meta">03</span>
           <div class="proj-main">
             <h2 class="proj-name">DSALY</h2>
-            <p class="proj-cat">LeetCode Replica · DSA Practice Platform · React</p>
-            <p class="proj-desc" style="font-size: 14px; margin-top: 8px; color: var(--text-muted); max-width: 550px; line-height: 1.5;">DSALY — Interactive LeetCode Replica & Algorithm Practice Platform. A comprehensive DSA learning environment featuring topic-wise problem curation, real-time code execution with automated test runners, interactive problem solvers, and submission streak analytics.</p>
+            <p class="proj-cat mono-meta">Live Platform · DSA Practice &amp; Code Runner · React</p>
+            <p class="proj-desc">Interactive LeetCode-inspired algorithm platform featuring topic-wise problem sets, automated test-case validation, and daily streak analytics.</p>
           </div>
           <div class="proj-right">
-            <div class="proj-tags">
-              <span>LeetCode Replica</span>
-              <span>DSA Platform</span>
-              <span>React</span>
-              <span>Code Editor</span>
-            </div>
+            <span class="proj-meta-inline mono-meta">DSA · Test Runner · React</span>
             <span class="proj-arrow">
-              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
+                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
             </span>
           </div>
         </article>
 
-        <article class="project-item reveal reveal-delay-3" data-cat="fullstack frontend" id="proj-7" onclick="window.open('https://remix-india-climate-digital-twin-422592704561.asia-east1.run.app', '_blank');">
-          <span class="proj-num">04</span>
+        <article class="project-item" data-cat="hackathon ai" id="proj-7" onclick="window.open('https://remix-india-climate-digital-twin-422592704561.asia-east1.run.app', '_blank');">
+          <span class="proj-num mono-meta">04</span>
           <div class="proj-main">
-            <h2 class="proj-name">INDIA CLIMATE DIGITAL TWIN</h2>
-            <p class="proj-cat">Climate Digital Twin · React · Satellite Data</p>
-            <p class="proj-desc" style="font-size: 14px; margin-top: 8px; color: var(--text-muted); max-width: 550px; line-height: 1.5;">An interactive climate analysis platform and digital twin of India's subcontinent, processing real-time satellite data and climate models.</p>
+            <h2 class="proj-name">INDIATWIN · CLIMATE DIGITAL TWIN</h2>
+            <p class="proj-cat mono-meta">Hackathon Prototype · ISRO Bharatiya Antariksh Hackathon 2026</p>
+            <p class="proj-desc">Climate digital twin concept built with Team 404-NOT FOUND to visualize satellite observations and atmospheric trends across India.</p>
           </div>
           <div class="proj-right">
-            <div class="proj-tags">
-              <span>React</span>
-              <span>Satellite Data</span>
-              <span>AI Models</span>
-            </div>
+            <span class="proj-meta-inline mono-meta">ISRO Hackathon · Team 404-NOT FOUND</span>
             <span class="proj-arrow">
-              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
+                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
             </span>
           </div>
         </article>
 
-        <article class="project-item reveal" data-cat="frontend motion" id="proj-6" onclick="window.open('https://krishnasaruniverse.netlify.app/', '_blank');">
-          <span class="proj-num">05</span>
-          <div class="proj-main">
-            <h2 class="proj-name">KRISHNA AI UNIVERSE</h2>
-            <p class="proj-cat">Browser AR · MediaPipe · Gesture Tracking</p>
-            <p class="proj-desc" style="font-size: 14px; margin-top: 8px; color: var(--text-muted); max-width: 550px; line-height: 1.5;">Krishna AI Universe is a browser-based AR and AI environment that tracks hand gestures in real-time using MediaPipe. Perform gestures like fist, pinch, and open hand to trigger visual effects and audio.</p>
-          </div>
-          <div class="proj-right">
-            <div class="proj-tags">
-              <span>Browser AR</span>
-              <span>MediaPipe</span>
-              <span>Gesture Tracking</span>
-            </div>
-            <span class="proj-arrow">
-              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </span>
-          </div>
-        </article>
-
-        <article class="project-item reveal reveal-delay-1" data-cat="fullstack frontend" id="proj-3" onclick="window.open('https://safeyatra.ai.studio/', '_blank');">
-          <span class="proj-num">06</span>
+        <article class="project-item" data-cat="hackathon fullstack ai" id="proj-3" onclick="window.open('https://safeyatra.ai.studio/', '_blank');">
+          <span class="proj-num mono-meta">05</span>
           <div class="proj-main">
             <h2 class="proj-name">SAFEYATRA</h2>
-            <p class="proj-cat">Smart Tourism & Safety · AI Travel Companion</p>
-            <p class="proj-desc" style="font-size: 14px; margin-top: 8px; color: var(--text-muted); max-width: 550px; line-height: 1.5;">SafeYatra is an intelligent travel safety and navigation platform crafted for tourists, providing real-time local safety advisories, verified secure routes, emergency SOS assistance, and curated tourist guidance.</p>
+            <p class="proj-cat mono-meta">Hackathon Prototype · SIH 2026 (4th / 68 Teams)</p>
+            <p class="proj-desc">Smart tourism &amp; travel safety prototype combining verified route advisories, live local alerts, and emergency SOS workflows for Smart India Hackathon 2026.</p>
           </div>
           <div class="proj-right">
-            <div class="proj-tags">
-              <span>Tourist Tech</span>
-              <span>Travel Safety</span>
-              <span>Smart Tourism</span>
-            </div>
+            <span class="proj-meta-inline mono-meta">SIH 2026 · Travel Safety · Prototype</span>
             <span class="proj-arrow">
-              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
+                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
             </span>
           </div>
         </article>
 
-        <article class="project-item reveal reveal-delay-2" data-cat="fullstack frontend" id="proj-5" onclick="window.open('https://housepricepredictor-183255905777.asia-south1.run.app/', '_blank');">
-          <span class="proj-num">07</span>
+        <article class="project-item" data-cat="ai" id="proj-6" onclick="window.open('https://krishnasaruniverse.netlify.app/', '_blank');">
+          <span class="proj-num mono-meta">06</span>
+          <div class="proj-main">
+            <h2 class="proj-name">KRISHNA AI UNIVERSE</h2>
+            <p class="proj-cat mono-meta">Computer Vision Prototype · MediaPipe &amp; Web Audio</p>
+            <p class="proj-desc">Browser-based spatial AR experiment tracking real-time hand landmarks with MediaPipe to control particle systems and reactive audio.</p>
+          </div>
+          <div class="proj-right">
+            <span class="proj-meta-inline mono-meta">MediaPipe · Vision · Web Audio</span>
+            <span class="proj-arrow">
+              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
+                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+          </div>
+        </article>
+
+        <article class="project-item" data-cat="fullstack backend ai" id="proj-5" onclick="window.open('https://housepricepredictor-183255905777.asia-south1.run.app/', '_blank');">
+          <span class="proj-num mono-meta">07</span>
           <div class="proj-main">
             <h2 class="proj-name">HOUSE PRICE PREDICTOR</h2>
-            <p class="proj-cat">Machine Learning · React · Python</p>
-            <p class="proj-desc" style="font-size: 14px; margin-top: 8px; color: var(--text-muted); max-width: 550px; line-height: 1.5;">An intelligent web-based application utilizing machine learning models to predict residential housing market prices based on custom location and feature parameters.</p>
+            <p class="proj-cat mono-meta">ML Web App · Python Backend &amp; React</p>
+            <p class="proj-desc">Data-driven housing valuation application pairing a Python regression prediction API with a responsive React estimator frontend.</p>
           </div>
           <div class="proj-right">
-            <div class="proj-tags">
-              <span>React</span>
-              <span>Python</span>
-              <span>Machine Learning</span>
-            </div>
+            <span class="proj-meta-inline mono-meta">Python · Regression API · React</span>
             <span class="proj-arrow">
-              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
+                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
             </span>
           </div>
@@ -533,522 +600,221 @@
 
       </div>
     </section>
-  </div>
 
-  <!-- Signature Scroll Motif Strip 2 — Dumeme-inspired ambient texture -->
-  <div class="scroll-motif-container" id="scroll-motif-2" aria-hidden="true">
-    <div class="scroll-motif-track">
-      <div class="scroll-motif-text">ARTISTRY — INTERACTION — POLISH — PERFORMANCE — SPEED — DESIGN — ARTISTRY — INTERACTION — POLISH — PERFORMANCE — SPEED — DESIGN — ARTISTRY — INTERACTION — POLISH — PERFORMANCE — SPEED — DESIGN — &nbsp;</div>
-      <div class="scroll-motif-text">ARTISTRY — INTERACTION — POLISH — PERFORMANCE — SPEED — DESIGN — ARTISTRY — INTERACTION — POLISH — PERFORMANCE — SPEED — DESIGN — ARTISTRY — INTERACTION — POLISH — PERFORMANCE — SPEED — DESIGN — &nbsp;</div>
-    </div>
-  </div>
-
-  <!-- ── 4. Coding Activity (LeetCode & GitHub) Section ── -->
-  <div id="leetcode" class="page-shell scroll-section" style="border-top: 1px solid var(--border); padding-top: 60px; position: relative;">
-    <span id="code" style="position: absolute; top: 0; left: 0; pointer-events: none; opacity: 0;"></span>
-    <!-- Page Hero -->
-    <section class="page-hero" aria-label="Coding Activity heading">
-      <p class="page-label reveal">Algorithmic & Open Source</p>
-      <h1 class="page-title reveal reveal-delay-1">
-        CODE<br>
-        <span id="activity-title-word">CHALLENGES</span><br>
-        & STATS
-      </h1>
-
-      <!-- Segmented Interactive Toggle & Live Refresh Bar -->
-      <div class="reveal reveal-delay-2" style="margin-top: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-        <div class="activity-toggle-bar" role="tablist" aria-label="Coding platform selector">
-          <button
-            type="button"
-            class="activity-toggle-btn active"
-            id="tab-toggle-leetcode"
-            role="tab"
-            aria-selected="true"
-            aria-controls="panel-leetcode"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .666-1.738l3.854-4.127 5.406-5.787a1.379 1.379 0 0 0-.969-2.316zm3.692 9.043a1.38 1.38 0 0 0-.979 2.355l4.316 4.316-4.316 4.317a1.38 1.38 0 0 0 1.952 1.951l5.293-5.292a1.38 1.38 0 0 0 0-1.952l-5.293-5.292a1.37 1.37 0 0 0-.973-.403z"/>
-            </svg>
-            <span>LEETCODE</span>
-          </button>
-          <button
-            type="button"
-            class="activity-toggle-btn"
-            id="tab-toggle-github"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-github"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-            <span>GITHUB</span>
-          </button>
+    <!-- Light Alabaster Chapter: Engineering Roadmap + Hackathons & Milestones -->
+    <section class="expertise-light-section editorial-light" id="expertise-section" aria-label="Engineering Capabilities and Hackathons">
+      <div class="expertise-inner">
+        <div class="expertise-header">
+          <div>
+            <span class="mono-meta obsidian-eyebrow">CAPABILITIES &amp; LEARNING ROADMAP</span>
+            <h2 class="expertise-headline">Backend <span class="serif-italic">Systems,</span><br>Cloud Direction</h2>
+          </div>
+          <blockquote class="expertise-quote">
+            “Learn by building — strong <span class="serif-italic">fundamentals</span> behind every practical application.”
+          </blockquote>
         </div>
 
-        <div class="activity-sync-wrap">
-          <span class="activity-sync-indicator" title="Synchronized live with official developer APIs">
-            <span class="sync-dot"></span>
-            LIVE SYNCED
-          </span>
-          <button type="button" class="sync-refresh-btn" id="sync-refresh-btn" title="Refresh live statistics" aria-label="Refresh stats">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Coding Activity Interactive Container -->
-    <section class="section" aria-label="Coding statistics and activity graph" style="padding-bottom: 80px;">
-      <div class="leetcode-container">
-
-        <!-- ════════ PANEL 1: LEETCODE VIEW ════════ -->
-        <div class="activity-view-panel active" id="panel-leetcode" role="tabpanel" aria-labelledby="tab-toggle-leetcode">
-          <!-- Top Profile & Summary Card -->
-          <div class="leetcode-header-card reveal">
-            <div class="leetcode-top-row">
-              <div class="leetcode-user-badge">
-                <img
-                  src="https://assets.leetcode.com/users/krishna217/avatar_1772532596.png"
-                  alt="Krishna Jha LeetCode avatar"
-                  class="leetcode-avatar-img"
-                  id="leetcode-avatar"
-                  onerror="this.src='https://leetcode.com/static/images/LeetCode_logo_rvs.png'"
-                >
-                <div class="leetcode-user-details">
-                  <h3 id="leetcode-username">
-                    krishna217
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: #ffaa00;" aria-hidden="true">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                    </svg>
-                  </h3>
-                  <p>
-                    <span>Global Rank: <strong id="leetcode-global-rank" style="color: var(--text);">#1,623,635</strong></span>
-                    <span>·</span>
-                    <span id="leetcode-active-days">93 Active Days</span>
-                  </p>
-                </div>
-              </div>
-
-              <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap;">
-                <span class="leetcode-streak-chip">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: #ffaa00;" aria-hidden="true">
-                    <path d="M12 2c.5 2.5 2 4.5 4 6 2.5 1.9 4 4.8 4 8 0 4.4-3.6 8-8 8s-8-3.6-8-8c0-3.2 1.5-6.1 4-8 .5 1.5 2 3.5 4 4 0-3 2-6 4-10z"/>
-                  </svg>
-                  <span id="leetcode-streak-val">82 DAYS STREAK</span>
-                </span>
-                <a href="https://leetcode.com/u/krishna217/" target="_blank" rel="noopener noreferrer" class="nav-pill filled" style="height: 32px; padding: 0 16px; font-size: 11px;">
-                  VIEW ON LEETCODE
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: 6px;">
-                    <path d="M7 17l9.2-9.2M17 17V7H7"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Quick Stats Numbers -->
-            <div class="leetcode-stats-overview">
-              <div class="stat-cell">
-                <span class="stat-cell-label">Problems Solved</span>
-                <span class="stat-cell-val" id="stat-total-solved">146</span>
-                <span class="stat-cell-sub">271 Submissions</span>
-              </div>
-              <div class="stat-cell">
-                <span class="stat-cell-label">Easy</span>
-                <span class="stat-cell-val" style="color: #00b8a3;" id="stat-easy-solved">113</span>
-                <span class="stat-cell-sub">77.4% of total</span>
-              </div>
-              <div class="stat-cell">
-                <span class="stat-cell-label">Medium</span>
-                <span class="stat-cell-val" style="color: #ffc01e;" id="stat-med-solved">32</span>
-                <span class="stat-cell-sub">21.9% of total</span>
-              </div>
-              <div class="stat-cell">
-                <span class="stat-cell-label">Hard</span>
-                <span class="stat-cell-val" style="color: #ff375f;" id="stat-hard-solved">1</span>
-                <span class="stat-cell-sub">0.7% of total</span>
-              </div>
-              <div class="stat-cell">
-                <span class="stat-cell-label">Max Streak</span>
-                <span class="stat-cell-val" id="stat-max-streak">82<span style="font-size: 16px; font-weight: normal; margin-left: 2px;">d</span></span>
-                <span class="stat-cell-sub">Consistent Daily</span>
+        <div class="expertise-accordion" id="expertise-accordion">
+          <div class="expertise-row active" data-index="0">
+            <button type="button" class="expertise-trigger" aria-expanded="true">
+              <span class="exp-num mono-meta">01 ——</span>
+              <span class="exp-title">Backend &amp; REST API Development</span>
+              <span class="exp-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="expertise-panel">
+              <div class="expertise-panel-grid">
+                <p class="exp-desc">Building structured Node.js and Express.js APIs with clean routing, request validation, authentication flows, and reliable server-side logic.</p>
+                <div class="exp-deliverables mono-meta">Node.js · Express.js · REST APIs · Server Logic</div>
               </div>
             </div>
           </div>
 
-          <!-- 3 Progress Breakdown Cards -->
-          <div class="leetcode-diff-grid">
-            <!-- Easy -->
-            <div class="diff-card reveal">
-              <div class="diff-card-header">
-                <span class="diff-name easy">EASY</span>
-                <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="diff-easy-ratio">113 / 870</span>
-              </div>
-              <div class="diff-count-num" id="diff-easy-count">113</div>
-              <div class="diff-bar-track">
-                <div class="diff-bar-fill easy" id="bar-easy" style="width: 13.0%;"></div>
-              </div>
-              <span style="font-size: 11px; color: var(--text-muted);">Fundamentals, Strings, Arrays & Sorting</span>
-            </div>
-
-            <!-- Medium -->
-            <div class="diff-card reveal reveal-delay-1">
-              <div class="diff-card-header">
-                <span class="diff-name medium">MEDIUM</span>
-                <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="diff-med-ratio">32 / 1827</span>
-              </div>
-              <div class="diff-count-num" id="diff-med-count">32</div>
-              <div class="diff-bar-track">
-                <div class="diff-bar-fill medium" id="bar-med" style="width: 1.8%;"></div>
-              </div>
-              <span style="font-size: 11px; color: var(--text-muted);">Hash Tables, Dynamic Programming, Greedy</span>
-            </div>
-
-            <!-- Hard -->
-            <div class="diff-card reveal reveal-delay-2">
-              <div class="diff-card-header">
-                <span class="diff-name hard">HARD</span>
-                <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="diff-hard-ratio">1 / 803</span>
-              </div>
-              <div class="diff-count-num" id="diff-hard-count">1</div>
-              <div class="diff-bar-track">
-                <div class="diff-bar-fill hard" id="bar-hard" style="width: 0.1%;"></div>
-              </div>
-              <span style="font-size: 11px; color: var(--text-muted);">Complex Game Theory & Advanced Algos</span>
-            </div>
-          </div>
-
-          <!-- Interactive Heatmap Activity Graph Card -->
-          <div class="leetcode-heatmap-card reveal">
-            <div class="heatmap-card-header">
-              <div class="heatmap-title-group">
-                <h3>SUBMISSION CALENDAR GRAPH</h3>
-                <p><span id="heatmap-total-subs">271</span> submissions in the past months · Live Synced Daily</p>
-              </div>
-              <div class="heatmap-legend">
-                <span>Less</span>
-                <div class="legend-box" style="background: #ebedf0;" title="0 submissions"></div>
-                <div class="legend-box" style="background: #9be9a8;" title="1-2 submissions"></div>
-                <div class="legend-box" style="background: #40c463;" title="3-5 submissions"></div>
-                <div class="legend-box" style="background: #30a14e;" title="6-9 submissions"></div>
-                <div class="legend-box" style="background: #216e39;" title="10+ submissions"></div>
-                <span>More</span>
-              </div>
-            </div>
-
-            <!-- Heatmap Matrix Grid -->
-            <div class="heatmap-scroll-wrapper">
-              <div class="heatmap-grid" id="leetcode-heatmap-grid">
-                <div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-24" title="No submissions on May 24, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-25" title="No submissions on May 25, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-26" title="No submissions on May 26, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-27" title="No submissions on May 27, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-28" title="No submissions on May 28, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-29" title="No submissions on May 29, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-30" title="No submissions on May 30, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-31" title="No submissions on May 31, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-01" title="No submissions on Jun 1, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-02" title="No submissions on Jun 2, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-03" title="No submissions on Jun 3, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-04" title="No submissions on Jun 4, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-05" title="No submissions on Jun 5, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-06" title="No submissions on Jun 6, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-07" title="No submissions on Jun 7, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-08" title="No submissions on Jun 8, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-09" title="No submissions on Jun 9, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-10" title="No submissions on Jun 10, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-11" title="No submissions on Jun 11, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-12" title="No submissions on Jun 12, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-13" title="No submissions on Jun 13, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-14" title="No submissions on Jun 14, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-15" title="No submissions on Jun 15, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-16" title="No submissions on Jun 16, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-17" title="No submissions on Jun 17, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-18" title="No submissions on Jun 18, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-19" title="No submissions on Jun 19, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-20" title="No submissions on Jun 20, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-21" title="No submissions on Jun 21, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-22" title="No submissions on Jun 22, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-23" title="No submissions on Jun 23, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-24" title="No submissions on Jun 24, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-25" title="No submissions on Jun 25, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-26" title="No submissions on Jun 26, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-27" title="No submissions on Jun 27, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-28" title="No submissions on Jun 28, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-29" title="No submissions on Jun 29, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-30" title="No submissions on Jun 30, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-01" title="No submissions on Jul 1, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-02" title="No submissions on Jul 2, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-03" title="No submissions on Jul 3, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-04" title="No submissions on Jul 4, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-05" title="No submissions on Jul 5, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-06" title="No submissions on Jul 6, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-07" title="No submissions on Jul 7, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-08" title="No submissions on Jul 8, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-09" title="No submissions on Jul 9, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-10" title="No submissions on Jul 10, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-11" title="No submissions on Jul 11, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-12" title="No submissions on Jul 12, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-13" title="No submissions on Jul 13, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-14" title="No submissions on Jul 14, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-15" title="No submissions on Jul 15, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-16" title="No submissions on Jul 16, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-17" title="No submissions on Jul 17, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-18" title="No submissions on Jul 18, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-19" title="No submissions on Jul 19, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-20" title="No submissions on Jul 20, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-21" title="No submissions on Jul 21, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-22" title="No submissions on Jul 22, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-23" title="No submissions on Jul 23, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-24" title="No submissions on Jul 24, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-07-25" title="6 submissions on Jul 25, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-07-26" title="1 submission on Jul 26, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-07-27" title="1 submission on Jul 27, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-07-28" title="1 submission on Jul 28, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-07-29" title="4 submissions on Jul 29, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-07-30" title="2 submissions on Jul 30, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-07-31" title="1 submission on Jul 31, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-01" title="2 submissions on Aug 1, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-02" title="1 submission on Aug 2, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-08-03" title="3 submissions on Aug 3, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-04" title="No submissions on Aug 4, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-08-05" title="3 submissions on Aug 5, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-06" title="No submissions on Aug 6, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-07" title="No submissions on Aug 7, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-08" title="No submissions on Aug 8, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-09" title="No submissions on Aug 9, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-10" title="No submissions on Aug 10, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-11" title="No submissions on Aug 11, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-12" title="No submissions on Aug 12, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-13" title="No submissions on Aug 13, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-14" title="No submissions on Aug 14, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-15" title="No submissions on Aug 15, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-16" title="No submissions on Aug 16, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-17" title="No submissions on Aug 17, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-18" title="1 submission on Aug 18, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-19" title="1 submission on Aug 19, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-08-20" title="3 submissions on Aug 20, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-21" title="2 submissions on Aug 21, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-08-22" title="3 submissions on Aug 22, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-23" title="1 submission on Aug 23, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-24" title="2 submissions on Aug 24, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-25" title="1 submission on Aug 25, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-26" title="1 submission on Aug 26, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-27" title="1 submission on Aug 27, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-28" title="1 submission on Aug 28, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-29" title="1 submission on Aug 29, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-08-30" title="3 submissions on Aug 30, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-08-31" title="1 submission on Aug 31, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-01" title="3 submissions on Sep 1, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-02" title="4 submissions on Sep 2, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-09-03" title="2 submissions on Sep 3, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-09-04" title="2 submissions on Sep 4, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-05" title="3 submissions on Sep 5, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-06" title="3 submissions on Sep 6, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-09-07" title="1 submission on Sep 7, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-08" title="5 submissions on Sep 8, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-09-09" title="6 submissions on Sep 9, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-10" title="3 submissions on Sep 10, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-09-11" title="1 submission on Sep 11, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-09-12" title="1 submission on Sep 12, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-13" title="4 submissions on Sep 13, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-14" title="5 submissions on Sep 14, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-15" title="3 submissions on Sep 15, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-09-16" title="9 submissions on Sep 16, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-17" title="4 submissions on Sep 17, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-09-18" title="8 submissions on Sep 18, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-09-19" title="7 submissions on Sep 19, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-09-20" title="8 submissions on Sep 20, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-21" title="4 submissions on Sep 21, 2026"></div><div class="heatmap-day" style="background-color: #216e39;" data-date="2026-09-22" title="11 submissions on Sep 22, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-23" title="5 submissions on Sep 23, 2026"></div><div class="heatmap-day" style="background-color: #216e39;" data-date="2026-09-24" title="11 submissions on Sep 24, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-25" title="5 submissions on Sep 25, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-09-26" title="7 submissions on Sep 26, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #216e39;" data-date="2026-09-27" title="11 submissions on Sep 27, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-28" title="3 submissions on Sep 28, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-09-29" title="6 submissions on Sep 29, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-09-30" title="8 submissions on Sep 30, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-01" title="2 submissions on Oct 1, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-02" title="1 submission on Oct 2, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-03" title="2 submissions on Oct 3, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #216e39;" data-date="2026-10-04" title="13 submissions on Oct 4, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-05" title="2 submissions on Oct 5, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-06" title="5 submissions on Oct 6, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-10-07" title="8 submissions on Oct 7, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-08" title="1 submission on Oct 8, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-09" title="5 submissions on Oct 9, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-10-10" title="6 submissions on Oct 10, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-10-11" title="8 submissions on Oct 11, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-12" title="1 submission on Oct 12, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-13" title="3 submissions on Oct 13, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-14" title="2 submissions on Oct 14, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-15" title="1 submission on Oct 15, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-16" title="3 submissions on Oct 16, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-17" title="5 submissions on Oct 17, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-18" title="2 submissions on Oct 18, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-19" title="3 submissions on Oct 19, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-20" title="3 submissions on Oct 20, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-21" title="2 submissions on Oct 21, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-22" title="3 submissions on Oct 22, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-23" title="1 submission on Oct 23, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-24" title="1 submission on Oct 24, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-25" title="4 submissions on Oct 25, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-26" title="2 submissions on Oct 26, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-10-27" title="6 submissions on Oct 27, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-28" title="3 submissions on Oct 28, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-29" title="3 submissions on Oct 29, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-30" title="1 submission on Oct 30, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-31" title="1 submission on Oct 31, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-11-01" title="8 submissions on Nov 1, 2026"></div><div class="heatmap-day" style="background-color: #30a14e;" data-date="2026-11-02" title="8 submissions on Nov 2, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-11-03" title="5 submissions on Nov 3, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-11-04" title="1 submission on Nov 4, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-11-05" title="4 submissions on Nov 5, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-11-06" title="3 submissions on Nov 6, 2026"></div><div class="heatmap-day today-cell" style="background-color: #9be9a8;" data-date="2026-11-07" title="2 submissions on Nov 7, 2026 (Today)"></div></div>
+          <div class="expertise-row" data-index="1">
+            <button type="button" class="expertise-trigger" aria-expanded="false">
+              <span class="exp-num mono-meta">02 ——</span>
+              <span class="exp-title">Full-Stack MERN &amp; Databases</span>
+              <span class="exp-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="expertise-panel">
+              <div class="expertise-panel-grid">
+                <p class="exp-desc">Designing practical full-stack applications connecting JavaScript and React.js frontends to MongoDB and PostgreSQL data models.</p>
+                <div class="exp-deliverables mono-meta">JavaScript · React.js · MongoDB · PostgreSQL</div>
               </div>
             </div>
           </div>
 
-          <!-- Recent Solved Problems Card -->
-          <div class="leetcode-recent-card reveal">
-            <div class="recent-card-header">
-              <h3>RECENT ACCEPTED SOLUTIONS</h3>
-            </div>
-            <div class="recent-list" id="leetcode-recent-list">
-              <div class="recent-item">
-                <div class="recent-item-left">
-                  <div class="recent-check-icon">✓</div>
-                  <span class="recent-item-title">Remove Duplicates from Sorted Array</span>
-                </div>
-                <span class="recent-item-time">Recently Solved</span>
-              </div>
-              <div class="recent-item">
-                <div class="recent-item-left">
-                  <div class="recent-check-icon">✓</div>
-                  <span class="recent-item-title">House Robber</span>
-                </div>
-                <span class="recent-item-time">Recently Solved</span>
-              </div>
-              <div class="recent-item">
-                <div class="recent-item-left">
-                  <div class="recent-check-icon">✓</div>
-                  <span class="recent-item-title">Detect Capital</span>
-                </div>
-                <span class="recent-item-time">Recently Solved</span>
-              </div>
-              <div class="recent-item">
-                <div class="recent-item-left">
-                  <div class="recent-check-icon">✓</div>
-                  <span class="recent-item-title">Reverse Integer</span>
-                </div>
-                <span class="recent-item-time">Recently Solved</span>
-              </div>
-              <div class="recent-item">
-                <div class="recent-item-left">
-                  <div class="recent-check-icon">✓</div>
-                  <span class="recent-item-title">Max Consecutive Ones</span>
-                </div>
-                <span class="recent-item-time">Recently Solved</span>
+          <div class="expertise-row" data-index="2">
+            <button type="button" class="expertise-trigger" aria-expanded="false">
+              <span class="exp-num mono-meta">03 ——</span>
+              <span class="exp-title">Learning: Java &amp; Spring Boot</span>
+              <span class="exp-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="expertise-panel">
+              <div class="expertise-panel-grid">
+                <p class="exp-desc">Actively expanding backend engineering depth with Java OOP, Spring Boot service architecture, and production-grade API patterns.</p>
+                <div class="exp-deliverables mono-meta">Currently Learning · Java · Spring Boot · Backend Design</div>
               </div>
             </div>
           </div>
 
-          <!-- View on LeetCode button -->
-          <div style="display: flex; justify-content: center; margin-top: 8px;">
-            <a href="https://leetcode.com/u/krishna217/" target="_blank" rel="noopener noreferrer" class="cta-btn" id="leetcode-view-profile">
-              VISIT LEETCODE PROFILE
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </a>
+          <div class="expertise-row" data-index="3">
+            <button type="button" class="expertise-trigger" aria-expanded="false">
+              <span class="exp-num mono-meta">04 ——</span>
+              <span class="exp-title">Learning: Cloud, Linux &amp; Docker</span>
+              <span class="exp-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="expertise-panel">
+              <div class="expertise-panel-grid">
+                <p class="exp-desc">Studying cloud engineering fundamentals, Linux CLI workflows, Docker containerization, and practical deployment pipelines.</p>
+                <div class="exp-deliverables mono-meta">Currently Learning · Cloud Basics · Linux · Docker</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="expertise-row" data-index="4">
+            <button type="button" class="expertise-trigger" aria-expanded="false">
+              <span class="exp-num mono-meta">05 ——</span>
+              <span class="exp-title">CS Fundamentals &amp; Community</span>
+              <span class="exp-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="expertise-panel">
+              <div class="expertise-panel-grid">
+                <p class="exp-desc">Practicing Data Structures &amp; Algorithms, DBMS, and Git workflows while collaborating through workshops as a CSI ACE Technical Member.</p>
+                <div class="exp-deliverables mono-meta">DSA · DBMS · OOP · Git &amp; GitHub · CSI ACE</div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- ════════ PANEL 2: GITHUB VIEW ════════ -->
-        <div class="activity-view-panel" id="panel-github" role="tabpanel" aria-labelledby="tab-toggle-github">
-          <!-- Top GitHub Profile & Summary Card -->
-          <div class="leetcode-header-card">
-            <div class="leetcode-top-row">
-              <div class="leetcode-user-badge">
-                <img
-                  src="https://avatars.githubusercontent.com/u/252618724?v=4"
-                  alt="Krishna Jha GitHub avatar"
-                  class="leetcode-avatar-img"
-                  id="github-avatar"
-                >
-                <div class="leetcode-user-details">
-                  <h3 id="github-fullname">
-                    ikrishnajha21
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color: #0a0a0a;" aria-hidden="true">
-                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                  </h3>
-                  <p>
-                    <span id="github-bio">Engineering Student · Mumbai, India</span>
-                    <span>·</span>
-                    <span>Joined 2026</span>
-                  </p>
-                </div>
-              </div>
-
-              <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap;">
-                <span class="leetcode-streak-chip">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: #40c463;" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span id="github-contrib-badge">ACTIVE CONTRIBUTOR</span>
-                </span>
-                <a href="https://github.com/ikrishnajha21" target="_blank" rel="noopener noreferrer" class="nav-pill filled" style="height: 32px; padding: 0 16px; font-size: 11px;">
-                  VIEW ON GITHUB
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: 6px;">
-                    <path d="M7 17l9.2-9.2M17 17V7H7"/>
-                  </svg>
-                </a>
-              </div>
+        <!-- Hackathons, Achievements & Community Ledger -->
+        <div class="achievements-block" id="achievements">
+          <div class="achievements-header">
+            <div>
+              <span class="mono-meta obsidian-eyebrow">03 · HACKATHONS &amp; RECOGNITION</span>
+              <h2 class="expertise-headline">Milestones <span class="serif-italic">Earned</span></h2>
             </div>
-
-            <!-- Quick GitHub Metrics -->
-            <div class="leetcode-stats-overview">
-              <div class="stat-cell">
-                <span class="stat-cell-label">Public Repos</span>
-                <span class="stat-cell-val" id="github-repo-count">9</span>
-                <span class="stat-cell-sub">Open Source</span>
-              </div>
-              <div class="stat-cell">
-                <span class="stat-cell-label">Contributions</span>
-                <span class="stat-cell-val" style="color: #216e39;" id="github-contrib-count">67</span>
-                <span class="stat-cell-sub">Past Year</span>
-              </div>
-              <div class="stat-cell">
-                <span class="stat-cell-label">Followers</span>
-                <span class="stat-cell-val" id="github-followers">19</span>
-                <span class="stat-cell-sub">Developers</span>
-              </div>
-              <div class="stat-cell">
-                <span class="stat-cell-label">Following</span>
-                <span class="stat-cell-val" id="github-following">38</span>
-                <span class="stat-cell-sub">Connections</span>
-              </div>
-              <div class="stat-cell">
-                <span class="stat-cell-label">Location</span>
-                <span class="stat-cell-val" style="font-size: 22px;">Mumbai</span>
-                <span class="stat-cell-sub">India 🇮🇳</span>
-              </div>
-            </div>
+            <p class="section-aside">Verified hackathon results and student technical community leadership.</p>
           </div>
 
-          <!-- Interactive GitHub Contributions Graph Card -->
-          <div class="leetcode-heatmap-card">
-            <div class="heatmap-card-header">
-              <div class="heatmap-title-group">
-                <h3>GITHUB CONTRIBUTION GRAPH</h3>
-                <p><span id="github-total-contribs">67</span> contributions in the last year · Synced Live Daily</p>
+          <div class="achievements-grid">
+            <article class="achievement-card" id="ach-sih">
+              <span class="mono-meta achievement-kicker">SMART INDIA HACKATHON 2026 · INTERNAL ROUND</span>
+              <h3 class="achievement-title">4th Position Among 68 Teams</h3>
+              <p class="achievement-desc">
+                Represented Atharva College of Engineering nationally after placing 4th out of 68 teams with <strong>SafeYatra</strong>, a smart travel safety prototype.
+              </p>
+              <div class="achievement-meta-foot">
+                <span class="mono-meta">ATHARVA COLLEGE OF ENGINEERING</span>
+                <span class="mono-meta">PROJECT · SAFEYATRA</span>
               </div>
-              <div class="heatmap-legend">
-                <span>Less</span>
-                <div class="legend-box" style="background: #ebedf0;" title="0 contributions"></div>
-                <div class="legend-box" style="background: #9be9a8;" title="1-2 contributions"></div>
-                <div class="legend-box" style="background: #40c463;" title="3-5 contributions"></div>
-                <div class="legend-box" style="background: #30a14e;" title="6-9 contributions"></div>
-                <div class="legend-box" style="background: #216e39;" title="10+ contributions"></div>
-                <span>More</span>
-              </div>
-            </div>
+            </article>
 
-            <!-- Heatmap Matrix Grid for GitHub -->
-            <div class="heatmap-scroll-wrapper">
-              <div class="heatmap-grid" id="github-heatmap-grid">
-                <div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-24" title="No submissions on May 24, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-25" title="No submissions on May 25, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-26" title="No submissions on May 26, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-27" title="No submissions on May 27, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-28" title="No submissions on May 28, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-29" title="No submissions on May 29, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-30" title="No submissions on May 30, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-05-31" title="No submissions on May 31, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-01" title="No submissions on Jun 1, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-02" title="No submissions on Jun 2, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-03" title="No submissions on Jun 3, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-04" title="No submissions on Jun 4, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-05" title="No submissions on Jun 5, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-06" title="No submissions on Jun 6, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-07" title="No submissions on Jun 7, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-08" title="No submissions on Jun 8, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-09" title="No submissions on Jun 9, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-10" title="No submissions on Jun 10, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-11" title="No submissions on Jun 11, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-12" title="No submissions on Jun 12, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-13" title="No submissions on Jun 13, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-14" title="No submissions on Jun 14, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-15" title="No submissions on Jun 15, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-16" title="No submissions on Jun 16, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-17" title="No submissions on Jun 17, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-18" title="No submissions on Jun 18, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-19" title="No submissions on Jun 19, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-20" title="No submissions on Jun 20, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-21" title="No submissions on Jun 21, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-22" title="No submissions on Jun 22, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-23" title="No submissions on Jun 23, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-24" title="No submissions on Jun 24, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-25" title="No submissions on Jun 25, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-26" title="No submissions on Jun 26, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-27" title="No submissions on Jun 27, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-28" title="No submissions on Jun 28, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-29" title="No submissions on Jun 29, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-06-30" title="No submissions on Jun 30, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-01" title="No submissions on Jul 1, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-02" title="No submissions on Jul 2, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-03" title="No submissions on Jul 3, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-04" title="No submissions on Jul 4, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-05" title="No submissions on Jul 5, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-06" title="No submissions on Jul 6, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-07" title="No submissions on Jul 7, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-08" title="No submissions on Jul 8, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-09" title="No submissions on Jul 9, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-10" title="No submissions on Jul 10, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-11" title="No submissions on Jul 11, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-12" title="No submissions on Jul 12, 2026"></div><div class="heatmap-day" style="background-color: #216e39;" data-date="2026-07-13" title="17 submissions on Jul 13, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-14" title="No submissions on Jul 14, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-15" title="No submissions on Jul 15, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-16" title="No submissions on Jul 16, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-17" title="No submissions on Jul 17, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-18" title="No submissions on Jul 18, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-19" title="No submissions on Jul 19, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-20" title="No submissions on Jul 20, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-21" title="No submissions on Jul 21, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-22" title="No submissions on Jul 22, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-23" title="No submissions on Jul 23, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-07-24" title="2 submissions on Jul 24, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-07-25" title="1 submission on Jul 25, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-26" title="No submissions on Jul 26, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-27" title="No submissions on Jul 27, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-28" title="No submissions on Jul 28, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-29" title="No submissions on Jul 29, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-30" title="No submissions on Jul 30, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-07-31" title="No submissions on Jul 31, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-01" title="No submissions on Aug 1, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-02" title="No submissions on Aug 2, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-03" title="No submissions on Aug 3, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-04" title="No submissions on Aug 4, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-05" title="No submissions on Aug 5, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-06" title="No submissions on Aug 6, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-07" title="No submissions on Aug 7, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-08" title="No submissions on Aug 8, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-09" title="No submissions on Aug 9, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-10" title="No submissions on Aug 10, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-11" title="No submissions on Aug 11, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-12" title="No submissions on Aug 12, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-13" title="No submissions on Aug 13, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-14" title="No submissions on Aug 14, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-15" title="No submissions on Aug 15, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-16" title="No submissions on Aug 16, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-17" title="No submissions on Aug 17, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-18" title="No submissions on Aug 18, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-19" title="No submissions on Aug 19, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-20" title="No submissions on Aug 20, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-21" title="No submissions on Aug 21, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-22" title="No submissions on Aug 22, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-23" title="No submissions on Aug 23, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-24" title="No submissions on Aug 24, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-25" title="No submissions on Aug 25, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-26" title="No submissions on Aug 26, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-27" title="No submissions on Aug 27, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-28" title="No submissions on Aug 28, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-29" title="No submissions on Aug 29, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-30" title="No submissions on Aug 30, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-08-31" title="No submissions on Aug 31, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-01" title="No submissions on Sep 1, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-09-02" title="2 submissions on Sep 2, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-03" title="No submissions on Sep 3, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-04" title="No submissions on Sep 4, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-05" title="No submissions on Sep 5, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-06" title="No submissions on Sep 6, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-07" title="No submissions on Sep 7, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-08" title="No submissions on Sep 8, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-09" title="No submissions on Sep 9, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-10" title="No submissions on Sep 10, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-11" title="No submissions on Sep 11, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-12" title="No submissions on Sep 12, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-13" title="No submissions on Sep 13, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-14" title="No submissions on Sep 14, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-15" title="No submissions on Sep 15, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-09-16" title="2 submissions on Sep 16, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-17" title="No submissions on Sep 17, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-09-18" title="4 submissions on Sep 18, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-09-19" title="1 submission on Sep 19, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-09-20" title="2 submissions on Sep 20, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-21" title="No submissions on Sep 21, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-22" title="No submissions on Sep 22, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-23" title="No submissions on Sep 23, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-09-24" title="2 submissions on Sep 24, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-09-25" title="1 submission on Sep 25, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-26" title="No submissions on Sep 26, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-27" title="No submissions on Sep 27, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-28" title="No submissions on Sep 28, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-29" title="No submissions on Sep 29, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-09-30" title="No submissions on Sep 30, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-01" title="No submissions on Oct 1, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-02" title="No submissions on Oct 2, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-03" title="4 submissions on Oct 3, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-04" title="2 submissions on Oct 4, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-05" title="No submissions on Oct 5, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-06" title="4 submissions on Oct 6, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-07" title="No submissions on Oct 7, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-08" title="2 submissions on Oct 8, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-09" title="1 submission on Oct 9, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-10" title="2 submissions on Oct 10, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-11" title="No submissions on Oct 11, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-12" title="No submissions on Oct 12, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-13" title="No submissions on Oct 13, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-14" title="No submissions on Oct 14, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-15" title="No submissions on Oct 15, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-16" title="1 submission on Oct 16, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-17" title="No submissions on Oct 17, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-18" title="No submissions on Oct 18, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-19" title="No submissions on Oct 19, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-20" title="No submissions on Oct 20, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-21" title="No submissions on Oct 21, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-22" title="No submissions on Oct 22, 2026"></div><div class="heatmap-day" style="background-color: #40c463;" data-date="2026-10-23" title="3 submissions on Oct 23, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-24" title="1 submission on Oct 24, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-25" title="No submissions on Oct 25, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-26" title="No submissions on Oct 26, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-27" title="1 submission on Oct 27, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-28" title="No submissions on Oct 28, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-29" title="No submissions on Oct 29, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-10-30" title="1 submission on Oct 30, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-10-31" title="No submissions on Oct 31, 2026"></div></div><div class="heatmap-week"><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-11-01" title="No submissions on Nov 1, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-11-02" title="No submissions on Nov 2, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-11-03" title="1 submission on Nov 3, 2026"></div><div class="heatmap-day" style="background-color: #9be9a8;" data-date="2026-11-04" title="1 submission on Nov 4, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-11-05" title="No submissions on Nov 5, 2026"></div><div class="heatmap-day" style="background-color: #ebedf0;" data-date="2026-11-06" title="No submissions on Nov 6, 2026"></div><div class="heatmap-day today-cell" style="background-color: #ebedf0;" data-date="2026-11-07" title="No submissions on Nov 7, 2026 (Today)"></div></div>
+            <article class="achievement-card" id="ach-tcs">
+              <span class="mono-meta achievement-kicker">TCS AI HACKATHON 2026 · TATA BHARAT YUVAi</span>
+              <h3 class="achievement-title">National Finalist</h3>
+              <p class="achievement-desc">
+                Selected as a finalist in the TCS Tata Bharat YUVAi Hackathon 2026 for designing and pitching practical AI-driven application workflows.
+              </p>
+              <div class="achievement-meta-foot">
+                <span class="mono-meta">TATA CONSULTANCY SERVICES</span>
+                <span class="mono-meta">AI HACKATHON · 2026</span>
               </div>
-            </div>
-          </div>
+            </article>
 
-          <!-- GitHub Repositories Grid Card -->
-          <div class="leetcode-recent-card">
-            <div class="recent-card-header">
-              <h3>FEATURED REPOSITORIES</h3>
-            </div>
-            <div class="github-repos-grid" id="github-repos-list">
-              <!-- Dynamically populated or rendered with active GitHub repos -->
-              <div class="github-repo-card" onclick="window.open('https://github.com/ikrishnajha21/portfolio', '_blank')">
-                <div>
-                  <div class="github-repo-title-row">
-                    <h4 class="github-repo-name">portfolio</h4>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
-                  </div>
-                  <p class="github-repo-desc">Interactive high-performance portfolio crafted with Lenis, GSAP, and modular architecture.</p>
-                </div>
-                <div class="github-repo-meta">
-                  <span class="github-lang-pill"><span class="lang-dot" style="background:#e34c26;"></span> HTML / JS</span>
-                  <span>Public</span>
-                </div>
+            <article class="achievement-card" id="ach-isro">
+              <span class="mono-meta achievement-kicker">ISRO BHARATIYA ANTARIKSH HACKATHON 2026</span>
+              <h3 class="achievement-title">INDIATWIN · Team 404-NOT FOUND</h3>
+              <p class="achievement-desc">
+                Built the <strong>INDIATWIN</strong> climate digital twin prototype alongside Team 404-NOT FOUND, exploring satellite data and atmospheric analysis concepts.
+              </p>
+              <div class="achievement-meta-foot">
+                <span class="mono-meta">TEAM 404-NOT FOUND</span>
+                <span class="mono-meta">PROTOTYPE · INDIATWIN</span>
               </div>
+            </article>
 
-              <div class="github-repo-card" onclick="window.open('https://github.com/ikrishnajha21/movie_recommendation', '_blank')">
-                <div>
-                  <div class="github-repo-title-row">
-                    <h4 class="github-repo-name">movie_recommendation</h4>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
-                  </div>
-                  <p class="github-repo-desc">Content-based movie recommendation system built with machine learning techniques.</p>
-                </div>
-                <div class="github-repo-meta">
-                  <span class="github-lang-pill"><span class="lang-dot" style="background:#f1e05a;"></span> JavaScript / ML</span>
-                  <span>Public</span>
-                </div>
+            <article class="achievement-card" id="ach-csi">
+              <span class="mono-meta achievement-kicker">COMPUTER SOCIETY OF INDIA (CSI) · ACE</span>
+              <h3 class="achievement-title">Technical Member (Since June 2026)</h3>
+              <p class="achievement-desc">
+                Contributing to the CSI chapter at Atharva College of Engineering and participating in workshops on Git, web development, React Native, and DSA.
+              </p>
+              <div class="achievement-meta-foot">
+                <span class="mono-meta">ATHARVA COLLEGE · MUMBAI</span>
+                <span class="mono-meta">SINCE JUNE 2026</span>
               </div>
-
-              <div class="github-repo-card" onclick="window.open('https://github.com/ikrishnajha21/workshop-react-pixora', '_blank')">
-                <div>
-                  <div class="github-repo-title-row">
-                    <h4 class="github-repo-name">workshop-react-pixora</h4>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
-                  </div>
-                  <p class="github-repo-desc">Modern interactive image styling and workshop application built with React and CSS.</p>
-                </div>
-                <div class="github-repo-meta">
-                  <span class="github-lang-pill"><span class="lang-dot" style="background:#563d7c;"></span> CSS / React</span>
-                  <span>Public</span>
-                </div>
-              </div>
-
-              <div class="github-repo-card" onclick="window.open('https://github.com/ikrishnajha21/backend', '_blank')">
-                <div>
-                  <div class="github-repo-title-row">
-                    <h4 class="github-repo-name">backend</h4>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
-                  </div>
-                  <p class="github-repo-desc">Scalable server-side API services and database connectivity modules.</p>
-                </div>
-                <div class="github-repo-meta">
-                  <span class="github-lang-pill"><span class="lang-dot" style="background:#3178c6;"></span> TypeScript / Node</span>
-                  <span>Public</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- View on GitHub button -->
-          <div style="display: flex; justify-content: center; margin-top: 8px;">
-            <a href="https://github.com/ikrishnajha21" target="_blank" rel="noopener noreferrer" class="cta-btn" id="github-view-profile">
-              VISIT GITHUB PROFILE
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </a>
+            </article>
           </div>
         </div>
-
       </div>
     </section>
   </div>
 
-  <!-- ── 5. Blog Section (Thoughts I've Shared) ── -->
-  <div id="blog-section" class="page-shell scroll-section" style="border-top: 1px solid var(--border); padding-top: 60px; position: relative;">
+  <!-- ── 4. Blog / Writing Section (Obsidian Dark Broadsheet) ── -->
+  <div id="blog-section" class="page-shell scroll-section obsidian-band">
     <span id="blog" style="position: absolute; top: 0; left: 0; pointer-events: none; opacity: 0;"></span>
     <span id="thoughts" style="position: absolute; top: 0; left: 0; pointer-events: none; opacity: 0;"></span>
-    <!-- Page Hero -->
-    <section class="page-hero" aria-label="Blog heading">
-      <p class="page-label reveal">Writing</p>
-      <h1 class="page-title reveal reveal-delay-1">
-        THOUGHTS<br>
-        <span>I<span class="quote-fallback">'</span>VE SHARED</span>
+
+    <section class="page-hero editorial-hero dark-hero" aria-label="Blog heading">
+      <div class="editorial-topbar">
+        <span class="page-label mono-meta">04 · WRITING &amp; NOTES</span>
+        <span class="mono-meta">PUBLISHED ON MEDIUM</span>
+      </div>
+      <h1 class="page-title display-headline">
+        ESSAYS &amp;<br>
+        <span class="serif-italic">Writing</span>
       </h1>
+      <p class="hero-subline">
+        Long-form writing on computing history, systems <span class="serif-italic">thinking,</span> and technology.
+      </p>
     </section>
 
-    <!-- Blog Grid -->
-    <section class="section" aria-label="Blog posts list" style="padding-bottom: 80px;">
-      <div class="blog-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px; margin-top: 24px; margin-bottom: 56px;">
-        
-        <article class="blog-card reveal" style="background: #ffffff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: all 0.3s ease; height: 320px; cursor: pointer;" id="blog-1" onclick="window.open('https://medium.com/@jhak99797/from-senet-to-starcraft-how-ancient-games-shaped-professional-pc-gaming-8f85da6757fe?sharedUserId=jhak99797', '_blank');">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); background: rgba(0,0,0,0.04); padding: 4px 10px; border-radius: 999px;">Ludology &bull; Esports</span>
-              <span style="font-size: 11px; color: var(--text-muted);">6 min read</span>
-            </div>
-            <h3 class="blog-title" style="font-family: var(--font-display); font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; color: var(--text); margin-bottom: 12px; transition: color 0.2s;">From Senet to StarCraft: How Ancient Games Shaped Professional PC Gaming</h3>
-            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px;">Tracing how ancient board games informed the strategic frameworks, cognitive loops, and design mechanics of modern competitive PC gaming.</p>
+    <section class="section dark-section" aria-label="Blog posts list">
+      <div class="blog-grid">
+
+        <article class="blog-card" id="blog-1" onclick="window.open('https://medium.com/@jhak99797/from-senet-to-starcraft-how-ancient-games-shaped-professional-pc-gaming-8f85da6757fe?sharedUserId=jhak99797', '_blank');">
+          <div class="blog-card-top">
+            <div class="blog-meta-line mono-meta">01 · LUDOLOGY · ESPORTS · 6 MIN READ</div>
+            <h3 class="blog-title">From Senet to StarCraft: How Ancient Games Shaped Professional PC Gaming</h3>
+            <p class="blog-excerpt">Tracing how ancient board games informed the strategic frameworks, cognitive loops, and design mechanics of modern competitive PC gaming.</p>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%;">
-            <span style="font-size: 11px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase;">February 2026</span>
+          <div class="blog-card-footer">
+            <span class="mono-meta">FEBRUARY 2026</span>
             <span class="blog-arrow">
-              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
+                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
             </span>
           </div>
         </article>
 
-        <article class="blog-card reveal reveal-delay-1" style="background: #ffffff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: all 0.3s ease; height: 320px; cursor: pointer;" id="blog-2" onclick="window.open('https://medium.com/@jhak99797/from-vedas-to-virtual-reality-how-ancient-indian-knowledge-shaped-modern-technology-but-was-1990e2b31005?sharedUserId=jhak99797', '_blank');">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); background: rgba(0,0,0,0.04); padding: 4px 10px; border-radius: 999px;">Philosophy &bull; Computation</span>
-              <span style="font-size: 11px; color: var(--text-muted);">8 min read</span>
-            </div>
-            <h3 class="blog-title" style="font-family: var(--font-display); font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; color: var(--text); margin-bottom: 12px; transition: color 0.2s;">From Vedas to VR: Ancient Indian Knowledge & Modern Tech</h3>
-            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px;">Investigating the deep mathematical foundations of Vedic knowledge and its unrecognized contributions to binary logic, linguistics, and computing.</p>
+        <article class="blog-card" id="blog-2" onclick="window.open('https://medium.com/@jhak99797/from-vedas-to-virtual-reality-how-ancient-indian-knowledge-shaped-modern-technology-but-was-1990e2b31005?sharedUserId=jhak99797', '_blank');">
+          <div class="blog-card-top">
+            <div class="blog-meta-line mono-meta">02 · PHILOSOPHY · COMPUTATION · 8 MIN READ</div>
+            <h3 class="blog-title">From Vedas to VR: Ancient Indian Knowledge &amp; Modern Tech</h3>
+            <p class="blog-excerpt">Investigating the deep mathematical foundations of Vedic knowledge and its unrecognized contributions to binary logic, linguistics, and computing.</p>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%;">
-            <span style="font-size: 11px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase;">March 2026</span>
+          <div class="blog-card-footer">
+            <span class="mono-meta">MARCH 2026</span>
             <span class="blog-arrow">
-              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
+                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
             </span>
           </div>
         </article>
 
-        <article class="blog-card reveal reveal-delay-2" style="background: #ffffff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: all 0.3s ease; height: 320px; cursor: pointer;" id="blog-3" onclick="window.open('https://medium.com/@jhak99797/blood-at-bronkhorstspruit-the-15-minute-massacre-that-shattered-the-british-empire-e4e8d43a86ab?sharedUserId=jhak99797', '_blank');">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); background: rgba(0,0,0,0.04); padding: 4px 10px; border-radius: 999px;">History &bull; Empire</span>
-              <span style="font-size: 11px; color: var(--text-muted);">7 min read</span>
-            </div>
-            <h3 class="blog-title" style="font-family: var(--font-display); font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; color: var(--text); margin-bottom: 12px; transition: color 0.2s;">Blood at Bronkhorstspruit: The 15-Minute Massacre</h3>
-            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px;">A gripping military history analysis of the 1880 battle that triggered the First Boer War, disrupting imperial dominance in a matter of minutes.</p>
+        <article class="blog-card" id="blog-3" onclick="window.open('https://medium.com/@jhak99797/blood-at-bronkhorstspruit-the-15-minute-massacre-that-shattered-the-british-empire-e4e8d43a86ab?sharedUserId=jhak99797', '_blank');">
+          <div class="blog-card-top">
+            <div class="blog-meta-line mono-meta">03 · HISTORY · EMPIRE · 7 MIN READ</div>
+            <h3 class="blog-title">Blood at Bronkhorstspruit: The 15-Minute Massacre</h3>
+            <p class="blog-excerpt">A military history analysis of the 1880 engagement that triggered the First Boer War, disrupting imperial dominance in a matter of minutes.</p>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%;">
-            <span style="font-size: 11px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase;">April 2026</span>
+          <div class="blog-card-footer">
+            <span class="mono-meta">APRIL 2026</span>
             <span class="blog-arrow">
-              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="24" height="24">
-                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
+                <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
             </span>
           </div>
@@ -1056,10 +822,10 @@
 
       </div>
 
-      <div style="display: flex; justify-content: center;">
+      <div class="center-cta-row">
         <a href="https://medium.com/@jhak99797" target="_blank" rel="noopener" class="cta-btn" id="blog-view-all">
-          VIEW ALL POSTS
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <span>VIEW ALL POSTS ON MEDIUM</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M5 12h14M12 5l7 7-7 7"/>
           </svg>
         </a>
@@ -1067,355 +833,276 @@
     </section>
   </div>
 
-  <!-- Signature Scroll Motif Strip 3 — Dumeme-inspired ambient texture -->
-  <div class="scroll-motif-container" id="scroll-motif-3" aria-hidden="true">
-    <div class="scroll-motif-track">
-      <div class="scroll-motif-text">MINIMAL — AUTHENTIC — ELEGANT — INTENTIONAL — FLUID — CLEAN — MINIMAL — AUTHENTIC — ELEGANT — INTENTIONAL — FLUID — CLEAN — MINIMAL — AUTHENTIC — ELEGANT — INTENTIONAL — FLUID — CLEAN — &nbsp;</div>
-      <div class="scroll-motif-text">MINIMAL — AUTHENTIC — ELEGANT — INTENTIONAL — FLUID — CLEAN — MINIMAL — AUTHENTIC — ELEGANT — INTENTIONAL — FLUID — CLEAN — MINIMAL — AUTHENTIC — ELEGANT — INTENTIONAL — FLUID — CLEAN — &nbsp;</div>
-    </div>
-  </div>
+  <!-- ── 5. Light Alabaster Contact Atelier ── -->
+  <div id="contact" class="page-shell scroll-section editorial-light">
+    <section class="page-hero editorial-hero contact-atelier-hero" aria-label="Contact heading">
+      <div class="editorial-topbar">
+        <span class="page-label mono-meta">05 · START A CONVERSATION</span>
+        <span class="mono-meta tabular-num live-status-wrap"><span class="live-beacon-dot" aria-hidden="true"></span>MUMBAI, IN · <span id="footer-ist-clock">--:--:-- IST</span> · RESPONSE &lt; 24H</span>
+      </div>
 
-  <!-- ── 6. Contact Section (Integrated from contact.html) ── -->
-  <div id="contact" class="page-shell scroll-section" style="border-top: 1px solid var(--border); padding-top: 60px;">
-    <!-- Page Hero -->
-    <section class="page-hero" aria-label="Contact heading">
-      <p class="page-label reveal">Contact</p>
-      <h1 class="page-title reveal reveal-delay-1">
-        LET<span class="quote-fallback">'</span>S<br>
-        <span>WORK</span><br>
-        TOGETHER
-      </h1>
+      <div class="contact-hero-split">
+        <h1 class="page-title display-headline contact-headline">
+          LET<span class="quote-fallback">'</span>S BUILD<br>
+          SOMETHING <span class="serif-italic">Practical</span>
+        </h1>
+        <p class="contact-hero-lead">
+          Open to software engineering internships, backend &amp; full-stack freelance builds, and engineering collaborations.
+        </p>
+      </div>
     </section>
 
-    <!-- Email -->
-    <div class="contact-email-wrap">
-      <p class="email-label reveal">Send a mail</p>
-      <div class="reveal reveal-delay-1 email-row-wrap">
-        <a
-          href="mailto:ikrishnajha21@gmail.com"
-          class="email-link"
-          id="contact-email-link"
-        >ikrishnajha21@gmail.com</a>
-        <button
-          class="copy-btn"
-          id="copy-email-btn"
-          aria-label="Copy email address"
-          type="button"
-        >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
-          COPY
-        </button>
-      </div>
-    </div>
+    <!-- Architectural Split Studio Grid -->
+    <section class="section contact-studio-section" aria-label="Contact workspace">
+      <div class="contact-atelier-grid">
 
-    <!-- Form + Sidebar -->
-    <section class="section" aria-label="Contact form">
-      <div class="contact-grid">
+        <!-- Left Rail: Direct Mail, Scope Preset, Social Index -->
+        <div class="contact-rail">
+          <div class="contact-rail-block">
+            <span class="mono-meta contact-kicker">05.1 · DIRECT MAIL</span>
+            <div class="contact-email-stage">
+              <a href="mailto:ikrishnajha21@gmail.com" class="contact-big-email" id="contact-email-link">
+                <span>ikrishnajha21</span><span class="email-domain">@gmail.com</span>
+              </a>
+              <button class="copy-btn" id="copy-email-btn" aria-label="Copy email address" type="button">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>COPY ADDRESS</span>
+              </button>
+            </div>
+          </div>
 
-        <!-- Form -->
-        <div>
-          <p class="section-label reveal">Or send a message</p>
+          <div class="contact-rail-block">
+            <span class="mono-meta contact-kicker">05.2 · SELECT ENQUIRY TOPIC</span>
+            <div class="scope-selector" role="group" aria-label="Enquiry topic presets">
+              <button type="button" class="scope-btn active" data-topic="Backend & API Build">Backend &amp; API Build</button>
+              <button type="button" class="scope-btn" data-topic="Full-Stack MERN App">Full-Stack MERN App</button>
+              <button type="button" class="scope-btn" data-topic="Freelance Project">Freelance Project</button>
+              <button type="button" class="scope-btn" data-topic="Internship / Dev Role">Internship / Role</button>
+            </div>
+          </div>
 
-          <form class="contact-form reveal reveal-delay-1" id="contact-form" novalidate>
+          <div class="contact-rail-block contact-social-block">
+            <span class="mono-meta contact-kicker">05.3 · DIGITAL CHANNELS</span>
+            <div class="social-list">
+              <a href="https://github.com/ikrishnajha21" target="_blank" rel="noopener noreferrer" class="social-item" id="side-github">
+                <span class="social-item-name">GitHub</span>
+                <span class="social-item-right">
+                  <span class="mono-meta social-handle">@ikrishnajha21</span>
+                  <svg class="morph-arrow-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14"/></svg>
+                </span>
+              </a>
+              <a href="https://www.linkedin.com/in/krishna-jha-59b969303/" target="_blank" rel="noopener noreferrer" class="social-item" id="side-linkedin">
+                <span class="social-item-name">LinkedIn</span>
+                <span class="social-item-right">
+                  <span class="mono-meta social-handle">Krishna Jha</span>
+                  <svg class="morph-arrow-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14"/></svg>
+                </span>
+              </a>
+              <a href="https://leetcode.com/u/krishna217/" target="_blank" rel="noopener noreferrer" class="social-item" id="side-leetcode">
+                <span class="social-item-name">LeetCode</span>
+                <span class="social-item-right">
+                  <span class="mono-meta social-handle">@krishna217</span>
+                  <svg class="morph-arrow-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14"/></svg>
+                </span>
+              </a>
+              <a href="https://medium.com/@jhak99797" target="_blank" rel="noopener noreferrer" class="social-item" id="side-medium">
+                <span class="social-item-name">Medium</span>
+                <span class="social-item-right">
+                  <span class="mono-meta social-handle">@jhak99797</span>
+                  <svg class="morph-arrow-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14"/></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Surface: Interactive Brief Composer -->
+        <div class="contact-composer-card">
+          <div class="composer-header">
+            <span class="mono-meta">PROJECT BRIEF</span>
+            <span class="mono-meta">DELIVERS DIRECTLY TO INBOX</span>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="composer-row-2">
+              <div class="field-group">
+                <label class="field-label mono-meta" for="field-name">01 · Your Name</label>
+                <input class="field-input" type="text" id="field-name" name="name" placeholder="Aarav Sharma" autocomplete="name" required>
+                <div class="field-tracer"></div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label mono-meta" for="field-email">02 · Email Address</label>
+                <input class="field-input" type="email" id="field-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                <div class="field-tracer"></div>
+              </div>
+            </div>
+
             <div class="field-group">
-              <label class="field-label" for="field-name">Your Name</label>
-              <input
-                class="field-input"
-                type="text"
-                id="field-name"
-                name="name"
-                placeholder="Krishna Jha"
-                autocomplete="name"
-                required
-              >
+              <label class="field-label mono-meta" for="field-subject">03 · Topic or Role</label>
+              <input class="field-input" type="text" id="field-subject" name="subject" value="Backend &amp; API Build" placeholder="Backend build / MERN project / Internship">
               <div class="field-tracer"></div>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="field-email">Email Address</label>
-              <input
-                class="field-input"
-                type="email"
-                id="field-email"
-                name="email"
-                placeholder="hello@example.com"
-                autocomplete="email"
-                required
-              >
+              <div class="field-label-row">
+                <label class="field-label mono-meta" for="field-message">04 · Message</label>
+                <span class="mono-meta tabular-num" id="message-char-count">0 / 1000</span>
+              </div>
+              <textarea class="field-textarea" id="field-message" name="message" maxlength="1000" placeholder="Share your goals, timeline, or links..." required></textarea>
               <div class="field-tracer"></div>
             </div>
 
-            <div class="field-group">
-              <label class="field-label" for="field-subject">Subject</label>
-              <input
-                class="field-input"
-                type="text"
-                id="field-subject"
-                name="subject"
-                placeholder="Project enquiry / Collaboration / Just saying hi"
-              >
-              <div class="field-tracer"></div>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="field-message">Message</label>
-              <textarea
-                class="field-textarea"
-                id="field-message"
-                name="message"
-                placeholder="Tell me about your project or what you have in mind..."
-                required
-              ></textarea>
-              <div class="field-tracer"></div>
-            </div>
-
-            <div>
+            <div class="composer-submit-row">
               <button type="submit" class="submit-btn" id="form-submit-btn">
-                SEND MESSAGE
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <span>SEND MESSAGE</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
               </button>
-              <p class="form-status" id="form-status" aria-live="polite"></p>
+              <span class="mono-meta composer-hint">Or mail ikrishnajha21@gmail.com</span>
             </div>
+
+            <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
           </form>
-        </div>
 
-        <!-- Sidebar -->
-        <div class="contact-sidebar">
-
-          <!-- Availability -->
-          <div class="availability reveal">
-            <div class="avail-dot"></div>
-            <span class="avail-text">Available for new projects</span>
+          <div class="composer-sent-panel" id="composer-sent-panel" role="status" aria-live="polite" hidden>
+            <div class="mono-meta accent-red">TRANSMISSION RECEIVED</div>
+            <h3 class="sent-title">Thanks for reaching out.</h3>
+            <p class="sent-desc">Thank you for reaching out! Your message has been sent successfully. I'll get back to you soon.</p>
+            <button type="button" class="editorial-btn-outline" id="send-another-btn">SEND ANOTHER NOTE</button>
           </div>
-
-          <!-- Social links -->
-          <div class="reveal reveal-delay-1">
-            <p class="sidebar-section-title">Find me on</p>
-            <div class="social-list">
-
-              <a
-                href="https://github.com/ikrishnajha21"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-item"
-                id="side-github"
-              >
-                <span>GitHub</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M7 17l9.2-9.2M17 17V7H7"/>
-                </svg>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/krishna-jha-59b969303/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-item"
-                id="side-linkedin"
-              >
-                <span>LinkedIn</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M7 17l9.2-9.2M17 17V7H7"/>
-                </svg>
-              </a>
-
-              <a
-                href="https://leetcode.com/u/krishna217/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-item"
-                id="side-leetcode"
-              >
-                <span>LeetCode</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M7 17l9.2-9.2M17 17V7H7"/>
-                </svg>
-              </a>
-
-              <a
-                href="mailto:ikrishnajha21@gmail.com"
-                class="social-item"
-                id="side-email"
-              >
-                <span>Email</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M7 17l9.2-9.2M17 17V7H7"/>
-                </svg>
-              </a>
-
-            </div>
-          </div>
-
-          <!-- Location / response time -->
-          <div class="reveal reveal-delay-2">
-            <p class="sidebar-section-title">Info</p>
-            <div style="display:flex;flex-direction:column;gap:16px;">
-              <div>
-                <p style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Location</p>
-                <p style="font-size:15px;font-weight:500;">India 🇮🇳</p>
-              </div>
-              <div>
-                <p style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Response Time</p>
-                <p style="font-size:15px;font-weight:500;">Within 24 hours</p>
-              </div>
-              <div>
-                <p style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Time Zone</p>
-                <p style="font-size:15px;font-weight:500;">IST (UTC+5:30)</p>
-              </div>
-            </div>
-          </div>
-
         </div>
 
       </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="site-footer" id="site-foot">
-      <div class="site-footer-inner">
-        <div class="stripe-divider"></div>
-        
-        <dl class="footer-details-list">
-          <div class="details-item" id="foot-detail-1">
-            <dt>Crafted by</dt>
-            <dd>
-              <a class="link-underline" href="https://github.com/ikrishnajha21" target="_blank" rel="noopener">KRISHNA JHA</a>
-            </dd>
-          </div>
-
-          <div class="details-item" id="foot-detail-2">
-            <dt>Inspired by</dt>
-            <dd>
-              <ul>
-                <li>Tailwind CSS</li>
-                <li>shadcn/ui</li>
-                <li>Vercel</li>
-                <li>Evil Charts</li>
-                <li>Devouring Details</li>
-                <li>Skiper UI</li>
-                <li>Making Software</li>
-              </ul>
-            </dd>
-          </div>
-
-          <div class="details-item" id="foot-detail-3">
-            <dt>Deployed on</dt>
-            <dd>Cloud Run</dd>
-          </div>
-
-          <div class="details-item" id="foot-detail-4">
-            <dt>Analytics</dt>
-            <dd>
-              <ul>
-                <li>
-                  <a class="link-underline" href="https://openpanel.dev" target="_blank" rel="noopener">OpenPanel</a>
-                </li>
-                <li>Google Analytics</li>
-              </ul>
-            </dd>
-          </div>
-
-          <div class="details-item" id="foot-detail-5">
-            <dt>Source code</dt>
-            <dd>
-              <a class="link-underline" href="https://github.com/ikrishnajha21" target="_blank" rel="noopener">GitHub</a>
-            </dd>
-          </div>
-
-          <div class="details-item" id="foot-detail-6">
-            <dt>License</dt>
-            <dd>
-              <a class="link-underline" href="https://github.com/ikrishnajha21" target="_blank" rel="noopener">MIT</a>
-            </dd>
-          </div>
-        </dl>
-
-        <!-- Social media link rows with dividers -->
-        <div class="footer-social-row" id="foot-socials">
-          <div class="social-row-inner">
-            <a class="social-icon-link" href="https://github.com/ikrishnajha21" target="_blank" rel="noopener" aria-label="GitHub Profile" id="foot-soc-gh">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
-              </svg>
-            </a>
-
-            <div class="footer-separator"></div>
-
-            <a class="social-icon-link" href="https://www.linkedin.com/in/krishna-jha-59b969303/" target="_blank" rel="noopener" aria-label="LinkedIn Profile" id="foot-soc-li">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-              </svg>
-            </a>
-
-            <div class="footer-separator"></div>
-
-            <a class="social-icon-link" href="https://www.dmca.com/ProtectionPro.aspx" target="_blank" rel="noopener" aria-label="DMCA Protection Status" id="foot-soc-dmca">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Large Interactive Logotype -->
-      <div class="interactive-logotype-container" id="foot-logo-container">
-        <div class="interactive-logotype-wrapper" id="footer-interactive-logo">
-          <svg class="big-logotype-svg" viewBox="0 0 1410 320" fill="none" xmlns="http://www.w3.org/2000/svg" id="foot-logo-svg">
-            <defs>
-              <linearGradient id="paint0_linear_1145_73" x1="705" y1="1" x2="705" y2="319" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="var(--text)" stop-opacity="1" />
-                <stop offset="1" stop-color="var(--text)" stop-opacity="1" />
-              </linearGradient>
-            </defs>
-            <g class="footer-logo-letters">
-              <text class="logo-letter letter-k" x="285" y="60%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-size="240">K</text>
-              <text class="logo-letter letter-r" x="425" y="60%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-size="240">R</text>
-              <text class="logo-letter letter-i" x="565" y="60%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-size="240">I</text>
-              <text class="logo-letter letter-s" x="705" y="60%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-size="240">S</text>
-              <text class="logo-letter letter-h" x="845" y="60%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-size="240">H</text>
-              <text class="logo-letter letter-n" x="985" y="60%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-size="240">N</text>
-              <text class="logo-letter letter-a" x="1125" y="60%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-size="240">A</text>
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Built-by Spinner (Acts as Back-to-Top Button) -->
-      <div class="footer-spinner-wrap" id="foot-spinner-container" style="cursor: pointer; position: relative;" onclick="if(window.lenis) window.lenis.scrollTo(0); else window.scrollTo({top: 0, behavior: 'smooth'});" title="Scroll to top">
-        <!-- Rotating Text -->
-        <div class="spinning-text-container" id="footer-circular-text">
-          <svg viewBox="0 0 100 100" style="display: block; width: 100%; height: 100%;">
-            <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
-            <text font-family="var(--font-body)" font-size="6.8" font-weight="600" fill="var(--text-muted)" letter-spacing="1.2">
-              <textPath href="#circlePath">CRAFTED WITH CARE BY KRISHNA • CRAFTED WITH CARE BY KRISHNA • </textPath>
-            </text>
-          </svg>
-        </div>
-        <!-- Static Center Arrow (pointing directly UP, does not rotate) -->
-        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 24px; height: 24px; pointer-events: none; display: flex; align-items: center; justify-content: center;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 19V5M5 12l7-7 7 7"/>
-          </svg>
-        </div>
-      </div>
-
-    </footer>
   </div>
+
+  <!-- ── 6. Monumental Obsidian Architectural Footer ── -->
+  <footer class="site-footer obsidian-band" id="site-foot">
+      <!-- Velocity Marquee Transition Ribbon -->
+      <div class="footer-marquee-band" aria-hidden="true">
+        <div class="footer-marquee-track">
+          <div class="footer-marquee-item">BACKEND <span class="serif-italic">Engineering</span> · PRACTICAL FULL-STACK BUILDS · GROWING INTO <span class="serif-italic">Cloud</span> SYSTEMS · &nbsp;</div>
+          <div class="footer-marquee-item">BACKEND <span class="serif-italic">Engineering</span> · PRACTICAL FULL-STACK BUILDS · GROWING INTO <span class="serif-italic">Cloud</span> SYSTEMS · &nbsp;</div>
+        </div>
+      </div>
+
+      <div class="site-footer-inner">
+        <!-- 3-Column Editorial Colophon & Directory -->
+        <div class="footer-architecture-grid">
+          <div class="footer-arch-col footer-manifesto-col" id="foot-detail-1">
+            <span class="mono-meta footer-kicker">01 · SIGNATURE &amp; ETHOS</span>
+            <p class="footer-ethos-quote">
+              Focused on <span class="serif-italic">backend</span> logic, practical applications &amp; steady growth toward <span class="serif-italic">cloud engineering.</span>
+            </p>
+            <div class="footer-edition-meta">
+              <span class="mono-meta">Mumbai, India · University of Mumbai (2025–2029)</span>
+              <a href="mailto:ikrishnajha21@gmail.com" class="footer-inline-mail">ikrishnajha21@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="footer-arch-col" id="foot-detail-2">
+            <span class="mono-meta footer-kicker">02 · SITEMAP INDEX</span>
+            <nav class="footer-dir-list" aria-label="Footer navigation">
+              <a href="#hero-section" class="footer-dir-link"><span class="mono-meta">01</span><span>Home &amp; Reveal</span></a>
+              <a href="#about" class="footer-dir-link"><span class="mono-meta">02</span><span>About &amp; Stack</span></a>
+              <a href="#projects" class="footer-dir-link"><span class="mono-meta">03</span><span>Builds &amp; Prototypes</span></a>
+              <a href="#achievements" class="footer-dir-link"><span class="mono-meta">04</span><span>Hackathons &amp; CSI</span></a>
+              <a href="#blog-section" class="footer-dir-link"><span class="mono-meta">05</span><span>Writing on Medium</span></a>
+              <a href="#contact" class="footer-dir-link"><span class="mono-meta">06</span><span>Start a Conversation</span></a>
+            </nav>
+          </div>
+
+          <div class="footer-arch-col" id="foot-detail-3">
+            <span class="mono-meta footer-kicker">03 · PROFILES &amp; BUILDS</span>
+            <div class="footer-dir-list">
+              <a href="https://github.com/ikrishnajha21" target="_blank" rel="noopener noreferrer" class="footer-dir-link">
+                <span>GitHub · @ikrishnajha21</span>
+                <svg class="morph-arrow-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/krishna-jha-59b969303/" target="_blank" rel="noopener noreferrer" class="footer-dir-link">
+                <span>LinkedIn · Krishna Jha</span>
+                <svg class="morph-arrow-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14"/></svg>
+              </a>
+              <a href="https://leetcode.com/u/krishna217/" target="_blank" rel="noopener noreferrer" class="footer-dir-link">
+                <span>LeetCode · @krishna217</span>
+                <svg class="morph-arrow-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14"/></svg>
+              </a>
+              <a href="https://dsaly.netlify.app/" target="_blank" rel="noopener noreferrer" class="footer-dir-link">
+                <span>DSALY · Live Platform</span>
+                <svg class="morph-arrow-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14"/></svg>
+              </a>
+              <a href="https://medium.com/@jhak99797" target="_blank" rel="noopener noreferrer" class="footer-dir-link">
+                <span>Medium · Essays</span>
+                <svg class="morph-arrow-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monumental Interactive Piano-Wave & Spotlight Logotype Stage -->
+        <div class="interactive-logotype-container" id="foot-logo-container">
+          <div class="footer-stage-topbar">
+            <span class="mono-meta">INTERACTIVE MONOGRAM · HOVER OR CLICK LETTERS</span>
+            <span class="mono-meta footer-stage-accent">KRISHNA JHA · EDITION 2026</span>
+          </div>
+          <div class="interactive-logotype-wrapper" id="footer-interactive-logo">
+            <div class="footer-spotlight-glow" aria-hidden="true"></div>
+            <svg class="big-logotype-svg" viewBox="0 0 1410 310" fill="none" xmlns="http://www.w3.org/2000/svg" id="foot-logo-svg" role="img" aria-label="Krishna interactive logotype">
+              <line x1="150" y1="265" x2="1260" y2="265" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+              <g class="footer-logo-letters">
+                <text class="logo-letter letter-k" x="285" y="57%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-weight="800" font-size="228">K</text>
+                <text class="logo-letter letter-r" x="425" y="57%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-weight="800" font-size="228">R</text>
+                <text class="logo-letter letter-i" x="565" y="57%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-weight="800" font-size="228">I</text>
+                <text class="logo-letter letter-s" x="705" y="57%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-weight="800" font-size="228">S</text>
+                <text class="logo-letter letter-h" x="845" y="57%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-weight="800" font-size="228">H</text>
+                <text class="logo-letter letter-n" x="985" y="57%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-weight="800" font-size="228">N</text>
+                <text class="logo-letter letter-a" x="1125" y="57%" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-display)" font-weight="800" font-size="228">A</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+          <div class="footer-legal-group">
+            <span class="mono-meta">© 2026 KRISHNA JHA · ALL RIGHTS RESERVED</span>
+            <span class="mono-meta footer-stack-line">MERN · MongoDB · PostgreSQL · Learning Java, Spring Boot &amp; Cloud</span>
+          </div>
+
+          <!-- Dual-Ring Orbital Back-to-Top Flywheel -->
+          <button type="button" class="footer-spinner-wrap" id="foot-spinner-container" onclick="if(window.lenis) window.lenis.scrollTo(0); else window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="Scroll back to top" title="Scroll to top">
+            <div class="spinning-text-container" id="footer-circular-text">
+              <svg viewBox="0 0 120 120" style="display: block; width: 100%; height: 100%;">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(239, 53, 60, 0.25)" stroke-width="1" stroke-dasharray="3 5"/>
+                <path id="circlePath" d="M 60, 60 m -41, 0 a 41,41 0 1,1 82,0 a 41,41 0 1,1 -82,0" fill="none"/>
+                <text font-family="var(--font-mono)" font-size="7.1" font-weight="500" fill="rgba(245,245,243,0.72)" letter-spacing="1.4">
+                  <textPath href="#circlePath">BACK TO TOP · KRISHNA JHA · BACK TO TOP · KRISHNA JHA · </textPath>
+                </text>
+              </svg>
+            </div>
+            <span class="spinner-inner-ring" aria-hidden="true"></span>
+            <span class="spinner-center-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef353c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5M5 12l7-7 7 7"/>
+              </svg>
+            </span>
+          </button>
+
+          <div class="footer-origin-group">
+            <span class="mono-meta">BUILT IN MUMBAI, INDIA</span>
+            <span class="mono-meta footer-origin-accent">OPEN TO INTERNSHIPS &amp; FREELANCE</span>
+          </div>
+        </div>
+      </div>
+    </footer>
 
 </div>
 
-<!-- Chapter Wipe Overlay — Dumeme-inspired nav transition -->
-<div class="chapter-wipe" id="chapter-wipe" aria-hidden="true"></div>
-
-<!-- Sticky Side Progress Navigation — Zajno-inspired tracking -->
+<!-- Sticky Side Progress Navigation -->
 <nav class="side-progress-nav" id="side-progress-nav" aria-label="Progress navigation">
   <a href="#hero-section" class="side-nav-dot-wrap active" data-section="01" aria-label="Go to Hero section">
     <span class="side-nav-num">01</span>
@@ -1427,20 +1114,20 @@
     <span class="side-nav-dot"></span>
     <span class="side-nav-label">About</span>
   </a>
-  <a href="#projects" class="side-nav-dot-wrap" data-section="03" aria-label="Go to Projects section">
+  <a href="#projects" class="side-nav-dot-wrap" data-section="03" aria-label="Go to Builds section">
     <span class="side-nav-num">03</span>
     <span class="side-nav-dot"></span>
-    <span class="side-nav-label">Projects</span>
+    <span class="side-nav-label">Builds</span>
   </a>
-  <a href="#leetcode" class="side-nav-dot-wrap" data-section="04" aria-label="Go to Coding Activity section">
+  <a href="#achievements" class="side-nav-dot-wrap" data-section="04" aria-label="Go to Honors section">
     <span class="side-nav-num">04</span>
     <span class="side-nav-dot"></span>
-    <span class="side-nav-label">Code</span>
+    <span class="side-nav-label">Honors</span>
   </a>
-  <a href="#blog-section" class="side-nav-dot-wrap" data-section="05" aria-label="Go to Blog section">
+  <a href="#blog-section" class="side-nav-dot-wrap" data-section="05" aria-label="Go to Writing section">
     <span class="side-nav-num">05</span>
     <span class="side-nav-dot"></span>
-    <span class="side-nav-label">Blog</span>
+    <span class="side-nav-label">Writing</span>
   </a>
   <a href="#contact" class="side-nav-dot-wrap" data-section="06" aria-label="Go to Contact section">
     <span class="side-nav-num">06</span>
@@ -1449,15 +1136,13 @@
   </a>
 </nav>
 
-<!-- Toast element container -->
 <div class="toast-container" style="position: fixed; bottom: 24px; right: 24px; z-index: 1000; display: flex; flex-direction: column; gap: 12px; pointer-events: none;"></div>
 
-<!-- CDNs for Premium Core Animations -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="script.js?v=3.0"></script>
+<script src="script.js?v=4.0"></script>
 
 </body>
 </html>
