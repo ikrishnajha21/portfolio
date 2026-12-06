@@ -3,6 +3,8 @@
  * Portox × Re-Birth Inspired Choreographed Architecture (Post-Hero Only)
  */
 
+const PAGE_LOAD_START = performance.now();
+const LOADER_DURATION_MS = 4000;
 const isTouchDevice = () => window.matchMedia('(hover: none), (pointer: coarse)').matches;
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -23,40 +25,62 @@ function initSmoothScroll() {
     wheelMultiplier: 1.0,
     infinite: false
   });
+  window.lenis = lenis;
 
   if (document.getElementById('page-loader')) {
     lenis.stop();
   }
 
-  function raf(time) {
-    if (lenis) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-  }
-  requestAnimationFrame(raf);
-
   if (typeof ScrollTrigger !== 'undefined') {
     lenis.on('scroll', ScrollTrigger.update);
   }
+
+  // Unify Lenis onto GSAP's ticker to eliminate dual RAF contention behind Hero WebGL
   if (typeof gsap !== 'undefined') {
-    gsap.ticker.lagSmoothing(500, 33);
+    gsap.ticker.add((time) => {
+      if (lenis) lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    function raf(time) {
+      if (lenis) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+    }
+    requestAnimationFrame(raf);
   }
 }
 
 function initHeroIframeScrollFix() {
+  const heroSection = document.getElementById('hero-section');
   const iframe = document.getElementById('hero');
-  if (!iframe) return;
+  if (!iframe || !heroSection) return;
 
-  const updatePointerEvents = (scrollY) => {
-    iframe.style.pointerEvents = scrollY > 15 ? 'none' : 'auto';
+  let pointerInsideHero = false;
+
+  const syncHeroState = (scrollY) => {
+    const scrolledPast = scrollY > 15;
+    iframe.style.pointerEvents = scrolledPast ? 'none' : 'auto';
+    document.body.classList.toggle('in-hero', !scrolledPast && pointerInsideHero);
   };
 
+  heroSection.addEventListener('mouseenter', () => {
+    pointerInsideHero = true;
+    syncHeroState(window.scrollY);
+  }, { passive: true });
+
+  heroSection.addEventListener('mouseleave', () => {
+    pointerInsideHero = false;
+    syncHeroState(window.scrollY);
+  }, { passive: true });
+
   if (lenis) {
-    lenis.on('scroll', (e) => updatePointerEvents(e.scroll));
+    lenis.on('scroll', (e) => syncHeroState(e.scroll));
   } else {
-    window.addEventListener('scroll', () => updatePointerEvents(window.scrollY), { passive: true });
+    window.addEventListener('scroll', () => syncHeroState(window.scrollY), { passive: true });
   }
+  syncHeroState(window.scrollY);
 }
 
 /* ============================================================
@@ -87,7 +111,7 @@ function initLiveClock() {
       const shortTime = shortFormatter.format(now);
       const fullTime = fullFormatter.format(now);
 
-      if (headerClock) headerClock.textContent = `IST · ${shortTime}`;
+      if (headerClock) headerClock.textContent = `MUMBAI · ${shortTime} IST`;
       if (aboutClock) aboutClock.textContent = fullTime;
       if (footerClock) footerClock.textContent = `${fullTime} IST`;
     } catch (e) {}
@@ -98,7 +122,7 @@ function initLiveClock() {
 }
 
 /* ============================================================
-   3. CUSTOM CURSOR & CLICK RIPPLE
+   3. CUSTOM CURSOR & CLICK RIPPLE (Idle-Gated for Zero Hero Lag)
    ============================================================ */
 class Cursor {
   constructor() {
@@ -115,9 +139,15 @@ class Cursor {
     this.mouse = { x: -200, y: -200 };
     this.lerp = 0.28;
     this.hasMoved = false;
+    this.rafId = null;
 
     this.bindEvents();
-    this.loop();
+  }
+
+  scheduleLoop() {
+    if (!this.rafId && this.el) {
+      this.rafId = requestAnimationFrame(() => this.loop());
+    }
   }
 
   bindEvents() {
@@ -129,6 +159,7 @@ class Cursor {
       }
       this.mouse.x = e.clientX;
       this.mouse.y = e.clientY;
+      this.scheduleLoop();
     }, { passive: true });
 
     document.addEventListener('mouseleave', () => {
@@ -138,6 +169,7 @@ class Cursor {
 
     window.addEventListener('click', (e) => {
       if (prefersReducedMotion() || typeof gsap === 'undefined') return;
+      if (document.body.classList.contains('in-hero')) return;
       const hero = document.getElementById('hero-section');
       if (hero) {
         const rect = hero.getBoundingClientRect();
@@ -177,27 +209,34 @@ class Cursor {
   }
 
   loop() {
-    if (!this.el) return;
-    this.pos.x += (this.mouse.x - this.pos.x) * this.lerp;
-    this.pos.y += (this.mouse.y - this.pos.y) * this.lerp;
+    this.rafId = null;
+    if (!this.el || !this.hasMoved) return;
 
-    this.el.style.transform = `translate3d(${this.pos.x}px, ${this.pos.y}px, 0) translate(-50%, -50%)`;
+    const dx = this.mouse.x - this.pos.x;
+    const dy = this.mouse.y - this.pos.y;
+    this.pos.x += dx * this.lerp;
+    this.pos.y += dy * this.lerp;
 
-    if (!this.hasMoved) {
+    const hero = document.getElementById('hero-section');
+    const heroRect = hero ? hero.getBoundingClientRect() : null;
+    const insideHero = heroRect
+      ? (this.mouse.x >= heroRect.left && this.mouse.x <= heroRect.right &&
+         this.mouse.y >= heroRect.top && this.mouse.y <= heroRect.bottom)
+      : false;
+
+    if (insideHero) {
+      document.body.classList.add('in-hero');
       this.el.style.opacity = '0';
-    } else {
-      const hero = document.getElementById('hero-section');
-      if (hero) {
-        const rect = hero.getBoundingClientRect();
-        const insideHero = this.mouse.x >= rect.left && this.mouse.x <= rect.right &&
-                           this.mouse.y >= rect.top && this.mouse.y <= rect.bottom;
-        this.el.style.opacity = insideHero ? '0' : '1';
-      } else {
-        this.el.style.opacity = '1';
-      }
+      return;
     }
 
-    requestAnimationFrame(() => this.loop());
+    document.body.classList.remove('in-hero');
+    this.el.style.opacity = '1';
+    this.el.style.transform = `translate3d(${this.pos.x}px, ${this.pos.y}px, 0) translate(-50%, -50%)`;
+
+    if (Math.abs(dx) > 0.08 || Math.abs(dy) > 0.08) {
+      this.scheduleLoop();
+    }
   }
 }
 
@@ -532,14 +571,30 @@ function initNavigationChrome() {
     return false;
   };
 
+  const sideNav = document.getElementById('side-progress-nav');
+  const telemetryRail = document.getElementById('side-telemetry-rail');
+  const spineFill = document.getElementById('telemetry-spine-fill');
+  const spineNeedle = document.getElementById('telemetry-spine-needle');
+  const pctReadout = document.getElementById('telemetry-pct-readout');
+  const chapterLabelEl = document.getElementById('telemetry-chapter-label');
+
   const updateChrome = (y) => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.max(0, Math.min(1, y / maxScroll)) : 0;
+
     if (maxScroll > 0) {
-      progressBar.style.width = `${Math.min(100, (y / maxScroll) * 100)}%`;
+      progressBar.style.width = `${(pct * 100).toFixed(2)}%`;
     }
 
     const heroHeight = (document.getElementById('hero-section')?.offsetHeight || 600) * 0.72;
-    progressBar.style.opacity = y > heroHeight ? '1' : '0';
+    const pastHero = y > heroHeight;
+    progressBar.style.opacity = pastHero ? '1' : '0';
+
+    if (sideNav) sideNav.classList.toggle('rail-visible', pastHero);
+    if (telemetryRail) telemetryRail.classList.toggle('rail-visible', pastHero);
+    if (spineFill) spineFill.style.transform = `scaleY(${pct.toFixed(4)})`;
+    if (spineNeedle) spineNeedle.style.top = `${(pct * 100).toFixed(2)}%`;
+    if (pctReadout) pctReadout.textContent = `${String(Math.round(pct * 100)).padStart(3, '0')}%`;
 
     if (header) {
       if (y < heroHeight) {
@@ -586,11 +641,11 @@ function initNavigationChrome() {
 
     if (typeof ScrollTrigger !== 'undefined') {
       const map = [
-        { id: '#about', link: '#h-about', sideIdx: 1 },
-        { id: '#projects > .section', link: '#h-projects', sideIdx: 2 },
-        { id: '#expertise-section', link: '#h-achievements', sideIdx: 3 },
-        { id: '#blog-section', link: '#h-blog', sideIdx: 4 },
-        { id: '#contact', link: '#h-contact', sideIdx: 5 }
+        { id: '#about', link: '#h-about', sideIdx: 1, label: '01 / PROFILE' },
+        { id: '#projects > .section', link: '#h-projects', sideIdx: 2, label: '02 / BUILDS' },
+        { id: '#expertise-section', link: '#h-achievements', sideIdx: 3, label: '03 / HONORS' },
+        { id: '#blog-section', link: '#h-blog', sideIdx: 4, label: '04 / WRITING' },
+        { id: '#contact', link: '#h-contact', sideIdx: 5, label: '05 / CONTACT' }
       ];
       const sideLinks = document.querySelectorAll('#side-progress-nav .side-nav-dot-wrap');
 
@@ -606,12 +661,13 @@ function initNavigationChrome() {
               sideLinks[0].classList.add('active');
               nav.querySelectorAll('.header-nav-link').forEach(l => l.classList.remove('active'));
               moveUnderline(null);
+              if (chapterLabelEl) chapterLabelEl.textContent = '01 / PROFILE';
             }
           }
         });
       }
 
-      map.forEach(({ id, link, sideIdx }) => {
+      map.forEach(({ id, link, sideIdx, label }) => {
         const secEl = document.querySelector(id);
         const linkEl = document.querySelector(link);
         if (!secEl) return;
@@ -629,6 +685,7 @@ function initNavigationChrome() {
               }
               sideLinks.forEach(s => s.classList.remove('active'));
               if (sideLinks[sideIdx]) sideLinks[sideIdx].classList.add('active');
+              if (chapterLabelEl) chapterLabelEl.textContent = label;
             }
           }
         });
@@ -944,26 +1001,167 @@ function attachSpotlightSheen(el) {
   });
 }
 
+function splitHeadingChars(el) {
+  if (!el || el.dataset.charsSplit === '1') return [];
+  el.dataset.charsSplit = '1';
+
+  const escapeHtml = (ch) => ch
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  const wrapText = (text) => text.split(/(\s+)/).map(token => {
+    if (!token) return '';
+    if (/^\s+$/.test(token)) return token;
+    const chars = Array.from(token).map(ch =>
+      `<span class="char-mask"><span class="char-glyph">${escapeHtml(ch)}</span></span>`
+    ).join('');
+    return `<span class="char-word" style="display:inline-block;white-space:nowrap;">${chars}</span>`;
+  }).join('');
+
+  const transformNode = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      return wrapText(node.textContent || '');
+    }
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'br') return '<br>';
+      const cls = node.className ? ` class="${node.className}"` : '';
+      const inner = Array.from(node.childNodes).map(transformNode).join('');
+      return `<${tag}${cls}>${inner}</${tag}>`;
+    }
+    return '';
+  };
+
+  el.innerHTML = Array.from(el.childNodes).map(transformNode).join('');
+  return Array.from(el.querySelectorAll('.char-glyph'));
+}
+
+function initPostHeroTypographyAndScroll() {
+  if (prefersReducedMotion() || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  // 1. Per-character Kinetic Reveal & Interactive Desktop Hover Letter-Wave
+  const kineticHeadings = document.querySelectorAll('.editorial-hero .display-headline, .expertise-headline, .section-title');
+  kineticHeadings.forEach(heading => {
+    const glyphs = splitHeadingChars(heading);
+    if (glyphs.length > 0) {
+      gsap.fromTo(glyphs,
+        { yPercent: 112, rotateZ: 3, opacity: 0 },
+        {
+          yPercent: 0,
+          rotateZ: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.018,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: heading, start: 'top 94%', once: true }
+        }
+      );
+
+      if (!isTouchDevice()) {
+        heading.addEventListener('mousemove', (e) => {
+          glyphs.forEach(g => {
+            const rect = g.getBoundingClientRect();
+            const dist = Math.hypot(e.clientX - (rect.left + rect.width / 2), e.clientY - (rect.top + rect.height / 2));
+            if (dist < 88) {
+              const factor = 1 - dist / 88;
+              g.classList.toggle('glyph-crimson', factor > 0.42);
+              g.dataset.raised = '1';
+              gsap.to(g, {
+                y: -factor * 7,
+                scale: 1 + factor * 0.08,
+                duration: 0.18,
+                ease: 'power2.out',
+                overwrite: 'auto'
+              });
+            } else if (g.classList.contains('glyph-crimson') || g.dataset.raised === '1') {
+              g.classList.remove('glyph-crimson');
+              delete g.dataset.raised;
+              gsap.to(g, { y: 0, scale: 1, duration: 0.28, ease: 'power2.out', overwrite: 'auto' });
+            }
+          });
+        });
+
+        heading.addEventListener('mouseleave', () => {
+          glyphs.forEach(g => {
+            g.classList.remove('glyph-crimson');
+            delete g.dataset.raised;
+            gsap.to(g, { y: 0, scale: 1, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+          });
+        });
+      }
+    }
+  });
+
+  // 2. Philosophy Kinetic Underline Rule Scrub
+  const ruleFill = document.querySelector('.manifesto-rule-fill');
+  if (ruleFill) {
+    gsap.fromTo(ruleFill,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#philosophy-highlight-section',
+          start: 'top 72%',
+          end: 'center 42%',
+          scrub: 0.35
+        }
+      }
+    );
+  }
+
+  // 3. Timeline Role Letter-Spacing Settle & Editorial Slide
+  document.querySelectorAll('.timeline-item').forEach((item, idx) => {
+    const role = item.querySelector('.timeline-role');
+    gsap.fromTo(item,
+      { y: 20, opacity: 0.25 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.65,
+        delay: idx * 0.05,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: item, start: 'top 92%', once: true }
+      }
+    );
+    if (role) {
+      gsap.fromTo(role,
+        { letterSpacing: '0.07em' },
+        {
+          letterSpacing: '-0.02em',
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: item, start: 'top 90%', once: true }
+        }
+      );
+    }
+  });
+}
+
+function initOffscreenAnimationPause() {
+  if (!('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll('.scroll-motif-container, .footer-marquee-band, #foot-logo-container, .footer-bottom-bar');
+  if (!targets.length) return;
+
+  targets.forEach(el => el.classList.add('anim-paused'));
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle('anim-paused', !entry.isIntersecting);
+    });
+  }, { rootMargin: '140px 0px' });
+
+  targets.forEach(el => obs.observe(el));
+}
+
 function initProjectsAndExpertise() {
   new FilterPillMorph();
+
+  initPostHeroTypographyAndScroll();
 
   // 3D Perspective Curtain Reveals & Scroll Choreography
   const featCards = document.querySelectorAll('.featured-card');
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !prefersReducedMotion()) {
-    document.querySelectorAll('.editorial-hero .display-headline, .expertise-headline, .section-title').forEach(heading => {
-      gsap.fromTo(heading,
-        { rotateX: -16, y: 22, opacity: 0.25, transformOrigin: '50% 100%' },
-        {
-          rotateX: 0,
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: heading, start: 'top 96%', once: true }
-        }
-      );
-    });
-
     featCards.forEach((card, i) => {
       gsap.fromTo(card,
         { clipPath: 'inset(10% 0% 10% 0% round 12px)', opacity: 0.6, y: 22 },
@@ -990,19 +1188,33 @@ function initProjectsAndExpertise() {
           }
         );
       }
+
+      const content = card.querySelector('.featured-card-content');
+      if (content && window.innerWidth > 960) {
+        const yOffset = i % 2 === 0 ? 12 : -12;
+        gsap.fromTo(content,
+          { y: yOffset },
+          {
+            y: -yOffset,
+            ease: 'none',
+            scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true }
+          }
+        );
+      }
     });
 
     const achievementCards = gsap.utils.toArray('.achievement-card');
     if (achievementCards.length > 0) {
       gsap.fromTo(achievementCards,
-        { y: 20, opacity: 0.2 },
+        { y: 24, rotateX: -8, opacity: 0.2, transformOrigin: '50% 100%' },
         {
           y: 0,
+          rotateX: 0,
           opacity: 1,
-          duration: 0.6,
-          stagger: 0.08,
+          duration: 0.68,
+          stagger: 0.09,
           ease: 'power3.out',
-          scrollTrigger: { trigger: '.achievements-grid', start: 'top 95%', once: true }
+          scrollTrigger: { trigger: '.achievements-grid', start: 'top 94%', once: true }
         }
       );
     }
@@ -1010,14 +1222,15 @@ function initProjectsAndExpertise() {
     const blogCards = gsap.utils.toArray('.blog-card');
     if (blogCards.length > 0) {
       gsap.fromTo(blogCards,
-        { y: 22, opacity: 0.2 },
+        { y: 26, rotateX: -8, opacity: 0.2, transformOrigin: '50% 100%' },
         {
           y: 0,
+          rotateX: 0,
           opacity: 1,
-          duration: 0.65,
-          stagger: 0.08,
+          duration: 0.7,
+          stagger: 0.09,
           ease: 'power3.out',
-          scrollTrigger: { trigger: '.blog-grid', start: 'top 95%', once: true }
+          scrollTrigger: { trigger: '.blog-grid', start: 'top 94%', once: true }
         }
       );
     }
@@ -1529,14 +1742,32 @@ function initStudioVibeDetails() {
    12. BOOTSTRAP
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
-  // Page Loader dismiss
+  // Strict 4-Second Page Loader with Live Progress Percentage
   const loader = document.getElementById('page-loader');
+  const loaderPctEl = document.getElementById('loader-progress-pct');
   if (loader) {
     document.body.classList.add('no-scroll');
     let dismissed = false;
+    let pctRafId = null;
+
+    const tickLoaderPct = () => {
+      if (dismissed) return;
+      const elapsed = performance.now() - PAGE_LOAD_START;
+      const pct = Math.min(100, Math.max(0, Math.round((elapsed / LOADER_DURATION_MS) * 100)));
+      if (loaderPctEl) {
+        loaderPctEl.textContent = `${String(pct).padStart(2, '0')}%`;
+      }
+      if (elapsed < LOADER_DURATION_MS) {
+        pctRafId = requestAnimationFrame(tickLoaderPct);
+      }
+    };
+    pctRafId = requestAnimationFrame(tickLoaderPct);
+
     const dismiss = () => {
       if (dismissed) return;
       dismissed = true;
+      if (pctRafId) cancelAnimationFrame(pctRafId);
+      if (loaderPctEl) loaderPctEl.textContent = '100%';
       const done = () => {
         if (loader.parentNode) loader.remove();
         document.body.classList.remove('no-scroll');
@@ -1553,16 +1784,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       };
       if (typeof gsap !== 'undefined') {
-        gsap.to(loader, { opacity: 0, duration: 0.25, ease: 'power2.out', onComplete: done });
+        gsap.to(loader, { opacity: 0, duration: 0.3, ease: 'power2.out', onComplete: done });
       } else {
         done();
       }
     };
-    if (document.readyState === 'complete') setTimeout(dismiss, 40);
-    else {
-      window.addEventListener('load', () => setTimeout(dismiss, 40));
-      setTimeout(dismiss, 900);
-    }
+
+    const remaining = Math.max(0, LOADER_DURATION_MS - (performance.now() - PAGE_LOAD_START));
+    setTimeout(dismiss, remaining);
   }
 
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
@@ -1579,4 +1808,5 @@ document.addEventListener('DOMContentLoaded', () => {
   try { initContactAndFooter(); } catch (e) {}
   try { initMagneticElements(); } catch (e) {}
   try { initStudioVibeDetails(); } catch (e) {}
+  try { initOffscreenAnimationPause(); } catch (e) {}
 });

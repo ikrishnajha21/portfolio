@@ -38,6 +38,7 @@
       height: 100vh;
       overflow: hidden;
       background: #ebebeb;
+      contain: layout style;
     }
 
     #hero {
@@ -77,9 +78,9 @@
       gap: 8px;
     }
     @keyframes bounce {
-      0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
-      40% { transform: translate(-50%, -6px); }
-      60% { transform: translate(-50%, -3px); }
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-6px); }
+      60% { transform: translateY(-3px); }
     }
 
     .scroll-section {
@@ -107,6 +108,8 @@
       <span class="loader-brand-name">KRISHNA JHA</span>
       <span class="loader-brand-sep" aria-hidden="true">·</span>
       <span class="serif-italic loader-brand-italic">Portfolio</span>
+      <span class="loader-brand-sep" aria-hidden="true">·</span>
+      <span class="loader-progress-pct" id="loader-progress-pct">00%</span>
     </div>
     <div class="loader-track" aria-hidden="true"><div class="loader-track-fill"></div></div>
   </div>
@@ -118,7 +121,7 @@
     <div class="site-header-inner">
       <div class="header-brand-wrap">
         <a href="#hero-section" class="logo">KRISHNA JHA</a>
-        <span class="header-clock mono-meta" id="header-ist-clock" aria-label="Local time in India">IST · --:--</span>
+        <span class="header-clock mono-meta" id="header-ist-clock" aria-label="Local time in Mumbai">MUMBAI · --:-- IST</span>
       </div>
 
       <nav class="header-nav" aria-label="Page links">
@@ -158,16 +161,16 @@
   <div id="about" class="page-shell scroll-section obsidian-band">
     <section class="page-hero editorial-hero dark-hero" aria-label="About heading">
       <div class="editorial-topbar">
-        <span class="page-label mono-meta">01 · ENGINEER PROFILE</span>
-        <span class="mono-meta editorial-coords live-status-wrap"><span class="live-beacon-dot" aria-hidden="true"></span>MUMBAI, IN · <span id="about-ist-clock">--:--:--</span> IST</span>
+        <span class="page-label mono-meta">01 · BACKEND ENGINEERING PROFILE</span>
+        <span class="mono-meta editorial-coords live-status-wrap"><span class="live-beacon-dot" aria-hidden="true"></span>MUMBAI, INDIA · <span id="about-ist-clock">--:--:--</span> IST</span>
       </div>
       <h1 class="page-title display-headline">
         BACKEND<br>
-        <span class="serif-italic">Driven,</span><br>
+        <span class="serif-italic">Engineered,</span><br>
         BUILT TO SCALE
       </h1>
       <p class="hero-subline">
-        Software engineering student at the University of Mumbai — building <span class="serif-italic">practical</span> full-stack systems &amp; growing toward cloud engineering.
+        Software engineering undergraduate at the University of Mumbai — building <span class="serif-italic">reliable</span> full-stack applications and advancing toward cloud engineering.
       </p>
     </section>
 
@@ -178,10 +181,10 @@
         <!-- Left: Scrubbed Manifesto + Fact Ledger + 3-Column Stack -->
         <div class="about-left-col">
           <p class="bio-text scrub-manifesto" id="bio-p1">
-            I'm <strong>Krishna Jha</strong>, an engineering undergraduate at the <strong class="word-accent">University of Mumbai (2025–2029)</strong>, focused on backend development, practical software, and learning by building.
+            I am <strong>Krishna Jha</strong>, an engineering undergraduate at the <strong class="word-accent">University of Mumbai (2025–2029)</strong>, focused on backend engineering, database design, and building practical software systems.
           </p>
           <p class="bio-text scrub-manifesto" id="bio-p2" style="margin-top: 18px;">
-            I have hands-on experience shipping full-stack apps with the <em class="serif-italic">MERN stack,</em> MongoDB, and PostgreSQL — and I'm actively expanding into Java, Spring Boot, Linux, Docker, and cloud engineering alongside freelance work &amp; CSI ACE.
+            I have hands-on experience developing full-stack applications with the <em class="serif-italic">MERN stack,</em> MongoDB, and PostgreSQL, and I am actively expanding into Java, Spring Boot, Linux, Docker, and cloud deployment alongside freelance work and Computer Society of India leadership.
           </p>
 
           <!-- Crisp Hairline Fact Ledger -->
@@ -195,30 +198,30 @@
               <span class="fact-val">Backend Engineering · Full-Stack (MERN)</span>
             </div>
             <div class="fact-row">
-              <span class="fact-key mono-meta">Actively Learning</span>
-              <span class="fact-val">Java · Spring Boot · Cloud &amp; Docker</span>
+              <span class="fact-key mono-meta">Actively Advancing</span>
+              <span class="fact-val">Java · Spring Boot · Cloud Engineering · Docker</span>
             </div>
             <div class="fact-row">
-              <span class="fact-key mono-meta">Community &amp; Work</span>
-              <span class="fact-val">Freelance Developer (2025–) · CSI ACE</span>
+              <span class="fact-key mono-meta">Experience</span>
+              <span class="fact-val">Freelance Developer (Since 2025) · CSI Technical Member</span>
             </div>
           </div>
 
           <!-- Technical Stack (Honest Built vs Learning Matrix) -->
           <div class="arsenal-block">
-            <div class="mono-meta section-index-label">TECHNICAL SKILLS &amp; DIRECTION</div>
+            <div class="mono-meta section-index-label">TECHNICAL STACK &amp; ENGINEERING DIRECTION</div>
             <div class="arsenal-grid">
               <div class="arsenal-group">
-                <h3 class="arsenal-cat mono-meta">What I Build With</h3>
-                <p class="arsenal-items">JavaScript · React.js · Node.js · Express.js · MongoDB · PostgreSQL · REST APIs · Git</p>
+                <h3 class="arsenal-cat mono-meta">Core Production Stack</h3>
+                <p class="arsenal-items">JavaScript · React.js · Node.js · Express.js · MongoDB · PostgreSQL · RESTful APIs · Git &amp; GitHub</p>
               </div>
               <div class="arsenal-group">
-                <h3 class="arsenal-cat mono-meta">Currently Learning</h3>
+                <h3 class="arsenal-cat mono-meta">Actively Learning</h3>
                 <p class="arsenal-items">Java · Spring Boot · Backend Architecture · Cloud Services · Linux · Docker</p>
               </div>
               <div class="arsenal-group">
-                <h3 class="arsenal-cat mono-meta">Core Fundamentals</h3>
-                <p class="arsenal-items">Data Structures &amp; Algorithms · DBMS · OOP · API Design · Problem-Solving</p>
+                <h3 class="arsenal-cat mono-meta">Computer Science Foundations</h3>
+                <p class="arsenal-items">Data Structures &amp; Algorithms · Database Management (DBMS) · Object-Oriented Design · API Design</p>
               </div>
             </div>
           </div>
@@ -228,13 +231,13 @@
         <div class="about-visual-col">
           <div class="globe-panel">
             <div class="globe-meta-bar">
-              <span class="mono-meta">MUMBAI, IN · 19.0760° N · 72.8777° E</span>
+              <span class="mono-meta">MUMBAI, INDIA · 19.0760° N · 72.8777° E</span>
               <button type="button" class="globe-recenter-btn mono-meta" id="globe-recenter-btn" title="Recenter globe on Mumbai">DRAG GLOBE ↻</button>
             </div>
             <div class="globe-container" id="interactive-globe" aria-label="Interactive 3D wireframe globe — drag to rotate"></div>
             <div class="globe-footer-bar">
               <span class="mono-meta tabular-num" id="globe-coords-readout">AZIMUTH 000° · TILT +019°</span>
-              <span class="mono-meta">UTC +05:30 · WORLDWIDE</span>
+              <span class="mono-meta">UTC +05:30 · GLOBAL</span>
             </div>
           </div>
         </div>
@@ -245,29 +248,29 @@
     <!-- Engineering Milestones Counter Strip -->
     <section class="section dark-section metrics-marvels-section" aria-label="Key milestones">
       <div class="metrics-header-row">
-        <span class="mono-meta">TRACK RECORD &amp; SNAPSHOT</span>
-        <span class="mono-meta">EDUCATION · HACKATHONS · BUILDS</span>
+        <span class="mono-meta">TRACK RECORD &amp; CREDENTIALS</span>
+        <span class="mono-meta">EDUCATION · HACKATHONS · APPLICATIONS</span>
       </div>
       <div class="metrics-marvels-grid">
         <div class="metric-cell">
           <div class="metric-value tabular-num"><span class="count-up" data-target="4">4</span><span class="metric-suffix">th / 68</span></div>
-          <div class="metric-label">SIH 2026 Internal Round</div>
-          <div class="metric-sub mono-meta">Team SafeYatra · Atharva College</div>
+          <div class="metric-label">Smart India Hackathon 2026</div>
+          <div class="metric-sub mono-meta">Internal Round · Team SafeYatra</div>
         </div>
         <div class="metric-cell">
           <div class="metric-value tabular-num"><span class="count-up" data-target="7">7</span><span class="metric-suffix">+</span></div>
-          <div class="metric-label">Builds &amp; Prototypes</div>
-          <div class="metric-sub mono-meta">MERN · APIs · AI &amp; Data</div>
+          <div class="metric-label">Applications &amp; Prototypes</div>
+          <div class="metric-sub mono-meta">MERN · RESTful APIs · Machine Learning</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-value tabular-num">2025<span class="metric-suffix">–29</span></div>
-          <div class="metric-label">Engineering Undergrad</div>
+          <div class="metric-value tabular-num">2025<span class="metric-suffix">–2029</span></div>
+          <div class="metric-label">Engineering Undergraduate</div>
           <div class="metric-sub mono-meta">University of Mumbai</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-value tabular-num">CSI<span class="metric-suffix"> ACE</span></div>
-          <div class="metric-label">Technical Member</div>
-          <div class="metric-sub mono-meta">Since June 2026 · Workshops</div>
+          <div class="metric-value tabular-num">CSI<span class="metric-suffix"> MEMBER</span></div>
+          <div class="metric-label">Computer Society of India</div>
+          <div class="metric-sub mono-meta">Atharva College · Since June 2026</div>
         </div>
       </div>
     </section>
@@ -277,9 +280,9 @@
       <div class="editorial-split-head">
         <div>
           <span class="mono-meta section-index-label">EDUCATION &amp; EXPERIENCE</span>
-          <h2 class="section-title">WHERE I<span class="quote-fallback">'</span>M <span class="serif-italic">Growing</span></h2>
+          <h2 class="section-title">WHERE I<span class="quote-fallback">'</span>VE <span class="serif-italic">Delivered</span></h2>
         </div>
-        <p class="section-aside">Applying computer science fundamentals to real software builds, client work &amp; technical community.</p>
+        <p class="section-aside">Applying computer science fundamentals to client software delivery, backend architecture, and technical workshops.</p>
       </div>
 
       <div class="timeline">
@@ -291,7 +294,7 @@
               <span class="timeline-company mono-meta">INDEPENDENT · MUMBAI</span>
             </div>
             <p class="timeline-desc">
-              Designing and shipping practical full-stack web applications, REST APIs, and database-backed workflows directly aligned with real project requirements.
+              Designing and delivering full-stack web applications, RESTful APIs, and database-backed workflows directly aligned with client requirements.
             </p>
           </div>
         </article>
@@ -300,11 +303,11 @@
           <span class="timeline-date mono-meta">SINCE JUNE 2026</span>
           <div class="timeline-body">
             <div class="timeline-title-row">
-              <h3 class="timeline-role">TECHNICAL MEMBER · CSI</h3>
+              <h3 class="timeline-role">TECHNICAL MEMBER · COMPUTER SOCIETY OF INDIA</h3>
               <span class="timeline-company mono-meta">ATHARVA COLLEGE OF ENGINEERING</span>
             </div>
             <p class="timeline-desc">
-              Active Technical Member of the Computer Society of India chapter — participating in workshops and peer sessions across Git, web development, React Native, and DSA.
+              Contributing to the student technical chapter through hands-on workshops and collaborative sessions covering Git, web development, React Native, and Data Structures.
             </p>
           </div>
         </article>
@@ -317,7 +320,7 @@
               <span class="timeline-company mono-meta">UNIVERSITY OF MUMBAI</span>
             </div>
             <p class="timeline-desc">
-              Developing strong engineering foundations across Data Structures &amp; Algorithms, DBMS, OOP, and backend system design while advancing toward Java, Spring Boot, and cloud deployment.
+              Building core engineering discipline across Data Structures &amp; Algorithms, Database Management Systems, Object-Oriented Programming, and backend architecture while advancing into Java, Spring Boot, and cloud deployment.
             </p>
           </div>
         </article>
@@ -328,32 +331,32 @@
   <!-- ── Light Alabaster Kinetic Manifesto Interlude ── -->
   <section class="scroll-headline-section editorial-light" id="philosophy-highlight-section" aria-label="Philosophy highlight">
     <div class="obsidian-band-inner">
-      <div class="mono-meta obsidian-eyebrow">ENGINEERING MINDSET · LEARN BY BUILDING</div>
+      <div class="mono-meta obsidian-eyebrow">ENGINEERING PHILOSOPHY · EXECUTION &amp; SCALE</div>
       <div class="scroll-headline-container">
         <div class="scroll-headline-words">
-          <span class="headline-word">LEARN</span>
-          <span class="headline-word">BY</span>
-          <span class="headline-word serif-italic accent-red">BUILDING,</span>
-          <span class="headline-word">SCALE</span>
+          <span class="headline-word">BUILD</span>
+          <span class="headline-word serif-italic accent-red">RELIABLE</span>
+          <span class="headline-word">SYSTEMS,</span>
+          <span class="headline-word">GROW</span>
           <span class="headline-word">INTO</span>
-          <span class="headline-word">BACKEND</span>
-          <span class="headline-word">&amp;</span>
-          <span class="headline-word serif-italic accent-red">CLOUD.</span>
+          <span class="headline-word serif-italic accent-red">CLOUD</span>
+          <span class="headline-word">ARCHITECTURE.</span>
         </div>
+        <div class="manifesto-rule" aria-hidden="true"><div class="manifesto-rule-fill"></div></div>
       </div>
     </div>
 
     <!-- Velocity-Linked Dual Marquee Ribbons -->
     <div class="scroll-motif-container light-motif" id="scroll-motif-1" aria-hidden="true">
       <div class="scroll-motif-track">
-        <div class="scroll-motif-text">BACKEND DEVELOPMENT — MERN FULL-STACK — MONGODB &amp; POSTGRESQL — REST APIS — JAVA &amp; SPRING BOOT (LEARNING) — &nbsp;</div>
-        <div class="scroll-motif-text">BACKEND DEVELOPMENT — MERN FULL-STACK — MONGODB &amp; POSTGRESQL — REST APIS — JAVA &amp; SPRING BOOT (LEARNING) — &nbsp;</div>
+        <div class="scroll-motif-text">BACKEND ENGINEERING — NODE.JS &amp; EXPRESS.JS — POSTGRESQL &amp; MONGODB — RESTFUL APIS — JAVA &amp; SPRING BOOT (LEARNING) — &nbsp;</div>
+        <div class="scroll-motif-text">BACKEND ENGINEERING — NODE.JS &amp; EXPRESS.JS — POSTGRESQL &amp; MONGODB — RESTFUL APIS — JAVA &amp; SPRING BOOT (LEARNING) — &nbsp;</div>
       </div>
     </div>
     <div class="scroll-motif-container light-motif" id="scroll-motif-2" aria-hidden="true">
       <div class="scroll-motif-track">
-        <div class="scroll-motif-text">UNIVERSITY OF MUMBAI — SIH 2026 TOP 4/68 — TCS YUVAi FINALIST — ISRO HACKATHON — LINUX &amp; DOCKER — CSI ACE — &nbsp;</div>
-        <div class="scroll-motif-text">UNIVERSITY OF MUMBAI — SIH 2026 TOP 4/68 — TCS YUVAi FINALIST — ISRO HACKATHON — LINUX &amp; DOCKER — CSI ACE — &nbsp;</div>
+        <div class="scroll-motif-text">UNIVERSITY OF MUMBAI — SMART INDIA HACKATHON 2026 (4TH OF 68) — TCS BHARAT YUVAi FINALIST — ISRO HACKATHON — LINUX &amp; DOCKER — &nbsp;</div>
+        <div class="scroll-motif-text">UNIVERSITY OF MUMBAI — SMART INDIA HACKATHON 2026 (4TH OF 68) — TCS BHARAT YUVAi FINALIST — ISRO HACKATHON — LINUX &amp; DOCKER — &nbsp;</div>
       </div>
     </div>
   </section>
@@ -362,23 +365,23 @@
   <div id="projects" class="page-shell scroll-section obsidian-band">
     <section class="page-hero editorial-hero dark-hero" aria-label="Projects heading">
       <div class="editorial-topbar">
-        <span class="page-label mono-meta">02 · PROJECTS &amp; PROTOTYPES</span>
-        <span class="mono-meta">2025 — 2026 · 07 BUILDS</span>
+        <span class="page-label mono-meta">02 · SYSTEMS &amp; PROTOTYPES</span>
+        <span class="mono-meta">2025 — 2026 · 07 APPLICATIONS</span>
       </div>
       <h1 class="page-title display-headline">
         ENGINEERED<br>
         <span class="serif-italic">Builds</span>
       </h1>
       <p class="hero-subline">
-        Practical full-stack apps, algorithmic platforms &amp; hackathon <span class="serif-italic">prototypes</span> across health-tech, climate &amp; security.
+        Production full-stack applications, algorithmic tools, and hackathon <span class="serif-italic">prototypes</span> across health-tech, climate telemetry, and security.
       </p>
     </section>
 
     <!-- Featured Showcase Bento Grid (Top 4 Projects) -->
     <section class="section dark-section" aria-label="Featured projects">
       <div class="editorial-split-head" style="margin-bottom: 32px;">
-        <span class="mono-meta section-index-label">SPOTLIGHT BUILDS &amp; HACKATHON PROTOTYPES</span>
-        <span class="mono-meta">CLICK ANY BUILD TO LAUNCH ↗</span>
+        <span class="mono-meta section-index-label">FEATURED APPLICATIONS &amp; PROTOTYPES</span>
+        <span class="mono-meta">SELECT AN ENTRY TO LAUNCH ↗</span>
       </div>
 
       <div class="featured-bento-grid">
@@ -396,10 +399,10 @@
             </svg>
           </div>
           <div class="featured-card-content">
-            <p class="feat-meta mono-meta">01 · 2026 · LIVE APP · MERN · NODE.JS</p>
+            <p class="feat-meta mono-meta">01 · 2026 · PRODUCTION APPLICATION · NODE.JS · REAL-TIME</p>
             <h2 class="feat-title">AROGYA-FLOW</h2>
-            <p class="feat-subtitle">Real-time blood bank platform matching critical hospital demand with active donor networks through structured backend workflows.</p>
-            <span class="feat-launch-cue mono-meta" aria-hidden="true">OPEN BUILD ↗</span>
+            <p class="feat-subtitle">Real-time blood bank coordination platform matching critical hospital requests with active donor networks through structured backend workflows.</p>
+            <span class="feat-launch-cue mono-meta" aria-hidden="true">OPEN APPLICATION ↗</span>
           </div>
         </article>
 
@@ -416,10 +419,10 @@
             </svg>
           </div>
           <div class="featured-card-content">
-            <p class="feat-meta mono-meta">02 · 2026 · LIVE APP · SECURITY DECK · REACT</p>
+            <p class="feat-meta mono-meta">02 · 2026 · SECURITY TELEMETRY · REACT</p>
             <h2 class="feat-title">PROJECTDARKYN</h2>
-            <p class="feat-subtitle">Cybersecurity intelligence and tactical command interface displaying structured telemetry and node status.</p>
-            <span class="feat-launch-cue mono-meta" aria-hidden="true">OPEN BUILD ↗</span>
+            <p class="feat-subtitle">Cybersecurity command interface engineered for structured network diagnostics, defensive telemetry, and node status inspection.</p>
+            <span class="feat-launch-cue mono-meta" aria-hidden="true">OPEN APPLICATION ↗</span>
           </div>
         </article>
 
@@ -436,9 +439,9 @@
             </svg>
           </div>
           <div class="featured-card-content">
-            <p class="feat-meta mono-meta">03 · 2026 · LIVE PLATFORM · DSA &amp; CODE RUNNER</p>
+            <p class="feat-meta mono-meta">03 · 2026 · ALGORITHMS · CODE EXECUTION PLATFORM</p>
             <h2 class="feat-title">DSALY</h2>
-            <p class="feat-subtitle">LeetCode-style algorithm practice platform featuring curated DSA tracks, automated test execution, and streak tracking.</p>
+            <p class="feat-subtitle">LeetCode-style Data Structures and Algorithms practice platform featuring curated problem tracks, automated test execution, and streak tracking.</p>
             <span class="feat-launch-cue mono-meta" aria-hidden="true">LAUNCH PLATFORM ↗</span>
           </div>
         </article>
@@ -456,9 +459,9 @@
             </svg>
           </div>
           <div class="featured-card-content">
-            <p class="feat-meta mono-meta">04 · 2026 · ISRO HACKATHON PROTOTYPE · TEAM 404-NOT FOUND</p>
+            <p class="feat-meta mono-meta">04 · 2026 · ISRO BHARATIYA ANTARIKSH HACKATHON · TEAM 404-NOT FOUND</p>
             <h2 class="feat-title">INDIATWIN · CLIMATE DIGITAL TWIN</h2>
-            <p class="feat-subtitle">Hackathon prototype built for ISRO Bharatiya Antariksh Hackathon 2026 exploring satellite telemetry and climate analysis.</p>
+            <p class="feat-subtitle">Hackathon prototype built for the ISRO Bharatiya Antariksh Hackathon 2026 exploring satellite telemetry and subcontinent atmospheric modeling.</p>
             <span class="feat-launch-cue mono-meta" aria-hidden="true">OPEN PROTOTYPE ↗</span>
           </div>
         </article>
@@ -473,7 +476,7 @@
           <button class="filter-btn"        data-filter="fullstack" id="filter-fullstack">Full-Stack</button>
           <button class="filter-btn"        data-filter="backend"   id="filter-backend">Backend &amp; API</button>
           <button class="filter-btn"        data-filter="hackathon" id="filter-hackathon">Hackathon</button>
-          <button class="filter-btn"        data-filter="ai"        id="filter-ai">AI &amp; ML</button>
+          <button class="filter-btn"        data-filter="ai"        id="filter-ai">Machine Learning &amp; AI</button>
         </div>
       </div>
 
@@ -483,8 +486,8 @@
           <span class="proj-num mono-meta">01</span>
           <div class="proj-main">
             <h2 class="proj-name">AROGYA-FLOW</h2>
-            <p class="proj-cat mono-meta">Live App · Health-Tech · Node.js &amp; REST APIs</p>
-            <p class="proj-desc">Full-stack blood bank coordination app matching hospital requests with available donors through real-time backend state and inventory updates.</p>
+            <p class="proj-cat mono-meta">Production Application · Health-Tech · Node.js &amp; RESTful APIs</p>
+            <p class="proj-desc">Full-stack blood bank coordination system matching hospital demand with available donors through real-time backend state and inventory endpoints.</p>
           </div>
           <div class="proj-right">
             <span class="proj-meta-inline mono-meta">Node.js · Real-Time · Full-Stack</span>
@@ -500,8 +503,8 @@
           <span class="proj-num mono-meta">02</span>
           <div class="proj-main">
             <h2 class="proj-name">PROJECTDARKYN</h2>
-            <p class="proj-cat mono-meta">Live App · Cybersecurity · React</p>
-            <p class="proj-desc">Terminal-inspired cybersecurity intelligence platform structured around modular command workflows and live defensive telemetry views.</p>
+            <p class="proj-cat mono-meta">Production Application · Cybersecurity · React</p>
+            <p class="proj-desc">Terminal-inspired cybersecurity intelligence interface structured around modular command workflows and live defensive telemetry inspection.</p>
           </div>
           <div class="proj-right">
             <span class="proj-meta-inline mono-meta">Cybersecurity · Telemetry · React</span>
@@ -517,11 +520,11 @@
           <span class="proj-num mono-meta">03</span>
           <div class="proj-main">
             <h2 class="proj-name">DSALY</h2>
-            <p class="proj-cat mono-meta">Live Platform · DSA Practice &amp; Code Runner · React</p>
-            <p class="proj-desc">Interactive LeetCode-inspired algorithm platform featuring topic-wise problem sets, automated test-case validation, and daily streak analytics.</p>
+            <p class="proj-cat mono-meta">Production Platform · Data Structures &amp; Code Execution · React</p>
+            <p class="proj-desc">Interactive LeetCode-inspired algorithm practice platform featuring topic-wise problem sets, automated test-case validation, and daily streak analytics.</p>
           </div>
           <div class="proj-right">
-            <span class="proj-meta-inline mono-meta">DSA · Test Runner · React</span>
+            <span class="proj-meta-inline mono-meta">Algorithms · Test Runner · React</span>
             <span class="proj-arrow">
               <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
                 <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -535,7 +538,7 @@
           <div class="proj-main">
             <h2 class="proj-name">INDIATWIN · CLIMATE DIGITAL TWIN</h2>
             <p class="proj-cat mono-meta">Hackathon Prototype · ISRO Bharatiya Antariksh Hackathon 2026</p>
-            <p class="proj-desc">Climate digital twin concept built with Team 404-NOT FOUND to visualize satellite observations and atmospheric trends across India.</p>
+            <p class="proj-desc">Climate digital twin prototype engineered alongside Team 404-NOT FOUND to process satellite observations and atmospheric trends across India.</p>
           </div>
           <div class="proj-right">
             <span class="proj-meta-inline mono-meta">ISRO Hackathon · Team 404-NOT FOUND</span>
@@ -551,11 +554,11 @@
           <span class="proj-num mono-meta">05</span>
           <div class="proj-main">
             <h2 class="proj-name">SAFEYATRA</h2>
-            <p class="proj-cat mono-meta">Hackathon Prototype · SIH 2026 (4th / 68 Teams)</p>
-            <p class="proj-desc">Smart tourism &amp; travel safety prototype combining verified route advisories, live local alerts, and emergency SOS workflows for Smart India Hackathon 2026.</p>
+            <p class="proj-cat mono-meta">Hackathon Prototype · Smart India Hackathon 2026 (4th of 68 Teams)</p>
+            <p class="proj-desc">Smart tourism and travel safety prototype combining verified route advisories, regional alerts, and emergency SOS workflows for Smart India Hackathon 2026.</p>
           </div>
           <div class="proj-right">
-            <span class="proj-meta-inline mono-meta">SIH 2026 · Travel Safety · Prototype</span>
+            <span class="proj-meta-inline mono-meta">Smart India Hackathon · Prototype</span>
             <span class="proj-arrow">
               <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
                 <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -569,10 +572,10 @@
           <div class="proj-main">
             <h2 class="proj-name">KRISHNA AI UNIVERSE</h2>
             <p class="proj-cat mono-meta">Computer Vision Prototype · MediaPipe &amp; Web Audio</p>
-            <p class="proj-desc">Browser-based spatial AR experiment tracking real-time hand landmarks with MediaPipe to control particle systems and reactive audio.</p>
+            <p class="proj-desc">Browser-based spatial tracking experiment detecting real-time hand landmarks with MediaPipe to drive interactive particle systems and reactive audio.</p>
           </div>
           <div class="proj-right">
-            <span class="proj-meta-inline mono-meta">MediaPipe · Vision · Web Audio</span>
+            <span class="proj-meta-inline mono-meta">MediaPipe · Computer Vision</span>
             <span class="proj-arrow">
               <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
                 <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -585,11 +588,11 @@
           <span class="proj-num mono-meta">07</span>
           <div class="proj-main">
             <h2 class="proj-name">HOUSE PRICE PREDICTOR</h2>
-            <p class="proj-cat mono-meta">ML Web App · Python Backend &amp; React</p>
+            <p class="proj-cat mono-meta">Machine Learning Application · Python Backend API &amp; React</p>
             <p class="proj-desc">Data-driven housing valuation application pairing a Python regression prediction API with a responsive React estimator frontend.</p>
           </div>
           <div class="proj-right">
-            <span class="proj-meta-inline mono-meta">Python · Regression API · React</span>
+            <span class="proj-meta-inline mono-meta">Python API · Regression · React</span>
             <span class="proj-arrow">
               <svg class="morph-arrow-svg" viewBox="0 0 24 24" width="22" height="22">
                 <path class="arrow-path" d="M 6 18 L 18 6 M 10 6 L 18 6 L 18 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -606,11 +609,11 @@
       <div class="expertise-inner">
         <div class="expertise-header">
           <div>
-            <span class="mono-meta obsidian-eyebrow">CAPABILITIES &amp; LEARNING ROADMAP</span>
+            <span class="mono-meta obsidian-eyebrow">CAPABILITIES &amp; ENGINEERING ROADMAP</span>
             <h2 class="expertise-headline">Backend <span class="serif-italic">Systems,</span><br>Cloud Direction</h2>
           </div>
           <blockquote class="expertise-quote">
-            “Learn by building — strong <span class="serif-italic">fundamentals</span> behind every practical application.”
+            “Learn by building — strong engineering <span class="serif-italic">fundamentals</span> behind every practical application.”
           </blockquote>
         </div>
 
@@ -618,13 +621,13 @@
           <div class="expertise-row active" data-index="0">
             <button type="button" class="expertise-trigger" aria-expanded="true">
               <span class="exp-num mono-meta">01 ——</span>
-              <span class="exp-title">Backend &amp; REST API Development</span>
+              <span class="exp-title">Backend &amp; RESTful API Engineering</span>
               <span class="exp-toggle-icon" aria-hidden="true">+</span>
             </button>
             <div class="expertise-panel">
               <div class="expertise-panel-grid">
-                <p class="exp-desc">Building structured Node.js and Express.js APIs with clean routing, request validation, authentication flows, and reliable server-side logic.</p>
-                <div class="exp-deliverables mono-meta">Node.js · Express.js · REST APIs · Server Logic</div>
+                <p class="exp-desc">Designing structured Node.js and Express.js services with clean routing, request validation, authentication flows, and dependable server-side state logic.</p>
+                <div class="exp-deliverables mono-meta">Node.js · Express.js · RESTful APIs · Server Architecture</div>
               </div>
             </div>
           </div>
@@ -632,12 +635,12 @@
           <div class="expertise-row" data-index="1">
             <button type="button" class="expertise-trigger" aria-expanded="false">
               <span class="exp-num mono-meta">02 ——</span>
-              <span class="exp-title">Full-Stack MERN &amp; Databases</span>
+              <span class="exp-title">Full-Stack MERN &amp; Database Architecture</span>
               <span class="exp-toggle-icon" aria-hidden="true">+</span>
             </button>
             <div class="expertise-panel">
               <div class="expertise-panel-grid">
-                <p class="exp-desc">Designing practical full-stack applications connecting JavaScript and React.js frontends to MongoDB and PostgreSQL data models.</p>
+                <p class="exp-desc">Developing end-to-end applications connecting JavaScript and React.js interfaces directly to structured MongoDB and PostgreSQL schemas.</p>
                 <div class="exp-deliverables mono-meta">JavaScript · React.js · MongoDB · PostgreSQL</div>
               </div>
             </div>
@@ -646,13 +649,13 @@
           <div class="expertise-row" data-index="2">
             <button type="button" class="expertise-trigger" aria-expanded="false">
               <span class="exp-num mono-meta">03 ——</span>
-              <span class="exp-title">Learning: Java &amp; Spring Boot</span>
+              <span class="exp-title">Actively Learning: Java &amp; Spring Boot</span>
               <span class="exp-toggle-icon" aria-hidden="true">+</span>
             </button>
             <div class="expertise-panel">
               <div class="expertise-panel-grid">
-                <p class="exp-desc">Actively expanding backend engineering depth with Java OOP, Spring Boot service architecture, and production-grade API patterns.</p>
-                <div class="exp-deliverables mono-meta">Currently Learning · Java · Spring Boot · Backend Design</div>
+                <p class="exp-desc">Deepening backend engineering rigor with Java object-oriented design, Spring Boot service layers, and maintainable enterprise API structure.</p>
+                <div class="exp-deliverables mono-meta">Currently Learning · Java · Spring Boot · Layered Architecture</div>
               </div>
             </div>
           </div>
@@ -660,13 +663,13 @@
           <div class="expertise-row" data-index="3">
             <button type="button" class="expertise-trigger" aria-expanded="false">
               <span class="exp-num mono-meta">04 ——</span>
-              <span class="exp-title">Learning: Cloud, Linux &amp; Docker</span>
+              <span class="exp-title">Actively Learning: Cloud, Linux &amp; Docker</span>
               <span class="exp-toggle-icon" aria-hidden="true">+</span>
             </button>
             <div class="expertise-panel">
               <div class="expertise-panel-grid">
-                <p class="exp-desc">Studying cloud engineering fundamentals, Linux CLI workflows, Docker containerization, and practical deployment pipelines.</p>
-                <div class="exp-deliverables mono-meta">Currently Learning · Cloud Basics · Linux · Docker</div>
+                <p class="exp-desc">Studying cloud infrastructure fundamentals, Linux command-line administration, Docker containerization, and reproducible deployment workflows.</p>
+                <div class="exp-deliverables mono-meta">Currently Learning · Cloud Engineering · Linux · Docker</div>
               </div>
             </div>
           </div>
@@ -674,13 +677,13 @@
           <div class="expertise-row" data-index="4">
             <button type="button" class="expertise-trigger" aria-expanded="false">
               <span class="exp-num mono-meta">05 ——</span>
-              <span class="exp-title">CS Fundamentals &amp; Community</span>
+              <span class="exp-title">Computer Science Fundamentals &amp; Community</span>
               <span class="exp-toggle-icon" aria-hidden="true">+</span>
             </button>
             <div class="expertise-panel">
               <div class="expertise-panel-grid">
-                <p class="exp-desc">Practicing Data Structures &amp; Algorithms, DBMS, and Git workflows while collaborating through workshops as a CSI ACE Technical Member.</p>
-                <div class="exp-deliverables mono-meta">DSA · DBMS · OOP · Git &amp; GitHub · CSI ACE</div>
+                <p class="exp-desc">Practicing Data Structures and Algorithms, Database Management Systems, and Git workflows while collaborating through Computer Society of India workshops.</p>
+                <div class="exp-deliverables mono-meta">Data Structures · Database Management · Object-Oriented Design · Git</div>
               </div>
             </div>
           </div>
@@ -693,7 +696,7 @@
               <span class="mono-meta obsidian-eyebrow">03 · HACKATHONS &amp; RECOGNITION</span>
               <h2 class="expertise-headline">Milestones <span class="serif-italic">Earned</span></h2>
             </div>
-            <p class="section-aside">Verified hackathon results and student technical community leadership.</p>
+            <p class="section-aside">Verified competitive engineering results and student technical community leadership.</p>
           </div>
 
           <div class="achievements-grid">
@@ -701,11 +704,11 @@
               <span class="mono-meta achievement-kicker">SMART INDIA HACKATHON 2026 · INTERNAL ROUND</span>
               <h3 class="achievement-title">4th Position Among 68 Teams</h3>
               <p class="achievement-desc">
-                Represented Atharva College of Engineering nationally after placing 4th out of 68 teams with <strong>SafeYatra</strong>, a smart travel safety prototype.
+                Represented Atharva College of Engineering at the national level after securing 4th place out of 68 teams with <strong>SafeYatra</strong>, a smart travel safety prototype.
               </p>
               <div class="achievement-meta-foot">
                 <span class="mono-meta">ATHARVA COLLEGE OF ENGINEERING</span>
-                <span class="mono-meta">PROJECT · SAFEYATRA</span>
+                <span class="mono-meta">PROTOTYPE · SAFEYATRA</span>
               </div>
             </article>
 
@@ -713,7 +716,7 @@
               <span class="mono-meta achievement-kicker">TCS AI HACKATHON 2026 · TATA BHARAT YUVAi</span>
               <h3 class="achievement-title">National Finalist</h3>
               <p class="achievement-desc">
-                Selected as a finalist in the TCS Tata Bharat YUVAi Hackathon 2026 for designing and pitching practical AI-driven application workflows.
+                Selected among national finalists in the TCS Tata Bharat YUVAi Hackathon 2026 for architecting and presenting practical AI-assisted application workflows.
               </p>
               <div class="achievement-meta-foot">
                 <span class="mono-meta">TATA CONSULTANCY SERVICES</span>
@@ -725,7 +728,7 @@
               <span class="mono-meta achievement-kicker">ISRO BHARATIYA ANTARIKSH HACKATHON 2026</span>
               <h3 class="achievement-title">INDIATWIN · Team 404-NOT FOUND</h3>
               <p class="achievement-desc">
-                Built the <strong>INDIATWIN</strong> climate digital twin prototype alongside Team 404-NOT FOUND, exploring satellite data and atmospheric analysis concepts.
+                Engineered the <strong>INDIATWIN</strong> climate digital twin prototype alongside Team 404-NOT FOUND, exploring satellite observation and atmospheric analysis concepts.
               </p>
               <div class="achievement-meta-foot">
                 <span class="mono-meta">TEAM 404-NOT FOUND</span>
@@ -734,10 +737,10 @@
             </article>
 
             <article class="achievement-card" id="ach-csi">
-              <span class="mono-meta achievement-kicker">COMPUTER SOCIETY OF INDIA (CSI) · ACE</span>
+              <span class="mono-meta achievement-kicker">COMPUTER SOCIETY OF INDIA (CSI) · ATHARVA CHAPTER</span>
               <h3 class="achievement-title">Technical Member (Since June 2026)</h3>
               <p class="achievement-desc">
-                Contributing to the CSI chapter at Atharva College of Engineering and participating in workshops on Git, web development, React Native, and DSA.
+                Contributing to the Computer Society of India chapter at Atharva College of Engineering through workshops covering Git, web development, React Native, and Data Structures.
               </p>
               <div class="achievement-meta-foot">
                 <span class="mono-meta">ATHARVA COLLEGE · MUMBAI</span>
@@ -757,7 +760,7 @@
 
     <section class="page-hero editorial-hero dark-hero" aria-label="Blog heading">
       <div class="editorial-topbar">
-        <span class="page-label mono-meta">04 · WRITING &amp; NOTES</span>
+        <span class="page-label mono-meta">04 · TECHNICAL WRITING</span>
         <span class="mono-meta">PUBLISHED ON MEDIUM</span>
       </div>
       <h1 class="page-title display-headline">
@@ -765,7 +768,7 @@
         <span class="serif-italic">Writing</span>
       </h1>
       <p class="hero-subline">
-        Long-form writing on computing history, systems <span class="serif-italic">thinking,</span> and technology.
+        Long-form essays exploring computation history, systems <span class="serif-italic">thinking,</span> and technology.
       </p>
     </section>
 
@@ -837,17 +840,17 @@
   <div id="contact" class="page-shell scroll-section editorial-light">
     <section class="page-hero editorial-hero contact-atelier-hero" aria-label="Contact heading">
       <div class="editorial-topbar">
-        <span class="page-label mono-meta">05 · START A CONVERSATION</span>
-        <span class="mono-meta tabular-num live-status-wrap"><span class="live-beacon-dot" aria-hidden="true"></span>MUMBAI, IN · <span id="footer-ist-clock">--:--:-- IST</span> · RESPONSE &lt; 24H</span>
+        <span class="page-label mono-meta">05 · DIRECT CONTACT</span>
+        <span class="mono-meta tabular-num live-status-wrap"><span class="live-beacon-dot" aria-hidden="true"></span>MUMBAI, INDIA · <span id="footer-ist-clock">--:--:-- IST</span> · RESPONSE WITHIN 24 HOURS</span>
       </div>
 
       <div class="contact-hero-split">
         <h1 class="page-title display-headline contact-headline">
-          LET<span class="quote-fallback">'</span>S BUILD<br>
-          SOMETHING <span class="serif-italic">Practical</span>
+          START A<br>
+          <span class="serif-italic">Conversation</span>
         </h1>
         <p class="contact-hero-lead">
-          Open to software engineering internships, backend &amp; full-stack freelance builds, and engineering collaborations.
+          Available for software engineering internships, backend and full-stack freelance development, and technical collaborations.
         </p>
       </div>
     </section>
@@ -877,10 +880,10 @@
           <div class="contact-rail-block">
             <span class="mono-meta contact-kicker">05.2 · SELECT ENQUIRY TOPIC</span>
             <div class="scope-selector" role="group" aria-label="Enquiry topic presets">
-              <button type="button" class="scope-btn active" data-topic="Backend & API Build">Backend &amp; API Build</button>
-              <button type="button" class="scope-btn" data-topic="Full-Stack MERN App">Full-Stack MERN App</button>
-              <button type="button" class="scope-btn" data-topic="Freelance Project">Freelance Project</button>
-              <button type="button" class="scope-btn" data-topic="Internship / Dev Role">Internship / Role</button>
+              <button type="button" class="scope-btn active" data-topic="Backend & API Architecture">Backend &amp; API Architecture</button>
+              <button type="button" class="scope-btn" data-topic="Full-Stack Web Application">Full-Stack Web Application</button>
+              <button type="button" class="scope-btn" data-topic="Freelance Engineering">Freelance Engineering</button>
+              <button type="button" class="scope-btn" data-topic="Software Engineering Internship">Engineering Internship</button>
             </div>
           </div>
 
@@ -922,28 +925,28 @@
         <!-- Right Surface: Interactive Brief Composer -->
         <div class="contact-composer-card">
           <div class="composer-header">
-            <span class="mono-meta">PROJECT BRIEF</span>
-            <span class="mono-meta">DELIVERS DIRECTLY TO INBOX</span>
+            <span class="mono-meta">CONTACT INQUIRY</span>
+            <span class="mono-meta">DIRECT INBOX DELIVERY</span>
           </div>
 
           <form class="contact-form" id="contact-form" novalidate>
             <div class="composer-row-2">
               <div class="field-group">
-                <label class="field-label mono-meta" for="field-name">01 · Your Name</label>
-                <input class="field-input" type="text" id="field-name" name="name" placeholder="Aarav Sharma" autocomplete="name" required>
+                <label class="field-label mono-meta" for="field-name">01 · Your Full Name</label>
+                <input class="field-input" type="text" id="field-name" name="name" placeholder="Your full name" autocomplete="name" required>
                 <div class="field-tracer"></div>
               </div>
 
               <div class="field-group">
                 <label class="field-label mono-meta" for="field-email">02 · Email Address</label>
-                <input class="field-input" type="email" id="field-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                <input class="field-input" type="email" id="field-email" name="email" placeholder="name@domain.com" autocomplete="email" required>
                 <div class="field-tracer"></div>
               </div>
             </div>
 
             <div class="field-group">
-              <label class="field-label mono-meta" for="field-subject">03 · Topic or Role</label>
-              <input class="field-input" type="text" id="field-subject" name="subject" value="Backend &amp; API Build" placeholder="Backend build / MERN project / Internship">
+              <label class="field-label mono-meta" for="field-subject">03 · Subject or Opportunity</label>
+              <input class="field-input" type="text" id="field-subject" name="subject" value="Backend &amp; API Architecture" placeholder="Backend project / Software engineering internship">
               <div class="field-tracer"></div>
             </div>
 
@@ -952,7 +955,7 @@
                 <label class="field-label mono-meta" for="field-message">04 · Message</label>
                 <span class="mono-meta tabular-num" id="message-char-count">0 / 1000</span>
               </div>
-              <textarea class="field-textarea" id="field-message" name="message" maxlength="1000" placeholder="Share your goals, timeline, or links..." required></textarea>
+              <textarea class="field-textarea" id="field-message" name="message" maxlength="1000" placeholder="Share your project scope, technical stack, or role details..." required></textarea>
               <div class="field-tracer"></div>
             </div>
 
@@ -963,7 +966,7 @@
                   <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
               </button>
-              <span class="mono-meta composer-hint">Or mail ikrishnajha21@gmail.com</span>
+              <span class="mono-meta composer-hint">Direct email: ikrishnajha21@gmail.com</span>
             </div>
 
             <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -1048,7 +1051,7 @@
         <div class="interactive-logotype-container" id="foot-logo-container">
           <div class="footer-stage-topbar">
             <span class="mono-meta">INTERACTIVE MONOGRAM · HOVER OR CLICK LETTERS</span>
-            <span class="mono-meta footer-stage-accent">KRISHNA JHA · EDITION 2026</span>
+            <span class="mono-meta footer-stage-accent">KRISHNA JHA · ENGINEERING PORTFOLIO 2026</span>
           </div>
           <div class="interactive-logotype-wrapper" id="footer-interactive-logo">
             <div class="footer-spotlight-glow" aria-hidden="true"></div>
@@ -1070,7 +1073,7 @@
         <div class="footer-bottom-bar">
           <div class="footer-legal-group">
             <span class="mono-meta">© 2026 KRISHNA JHA · ALL RIGHTS RESERVED</span>
-            <span class="mono-meta footer-stack-line">MERN · MongoDB · PostgreSQL · Learning Java, Spring Boot &amp; Cloud</span>
+            <span class="mono-meta footer-stack-line">Node.js · Express.js · MongoDB · PostgreSQL · Learning Java, Spring Boot &amp; Cloud</span>
           </div>
 
           <!-- Dual-Ring Orbital Back-to-Top Flywheel -->
@@ -1093,14 +1096,24 @@
           </button>
 
           <div class="footer-origin-group">
-            <span class="mono-meta">BUILT IN MUMBAI, INDIA</span>
-            <span class="mono-meta footer-origin-accent">OPEN TO INTERNSHIPS &amp; FREELANCE</span>
+            <span class="mono-meta">ENGINEERED IN MUMBAI, INDIA</span>
+            <span class="mono-meta footer-origin-accent">OPEN TO ENGINEERING INTERNSHIPS &amp; FREELANCE</span>
           </div>
         </div>
       </div>
     </footer>
 
 </div>
+
+<!-- Left Architectural Sideline Telemetry Spine (Post-Hero Only) -->
+<aside class="side-telemetry-rail" id="side-telemetry-rail" aria-hidden="true">
+  <span class="telemetry-chapter-label" id="telemetry-chapter-label">01 / PROFILE</span>
+  <div class="telemetry-spine-track">
+    <div class="telemetry-spine-fill" id="telemetry-spine-fill"></div>
+    <div class="telemetry-spine-needle" id="telemetry-spine-needle"></div>
+  </div>
+  <span class="telemetry-pct-readout" id="telemetry-pct-readout">000%</span>
+</aside>
 
 <!-- Sticky Side Progress Navigation -->
 <nav class="side-progress-nav" id="side-progress-nav" aria-label="Progress navigation">

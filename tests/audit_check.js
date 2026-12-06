@@ -111,11 +111,18 @@ assert(scriptJs.includes('https://api.web3forms.com/submit') && scriptJs.include
 
 // 8. Check authentic Student/Backend/Cloud profile & Hackathon milestones
 assert(indexHtml.includes('University of Mumbai (2025–2029)'), 'Education (University of Mumbai 2025-2029) present');
-assert(indexHtml.includes('FREELANCE DEVELOPER') && indexHtml.includes('TECHNICAL MEMBER · CSI'), 'Freelance Developer & CSI Technical Member experience present');
-assert(indexHtml.includes('Java · Spring Boot') && indexHtml.includes('Currently Learning'), 'Java, Spring Boot, and Cloud clearly separated under Currently Learning');
-assert(indexHtml.includes('MongoDB') && indexHtml.includes('PostgreSQL') && indexHtml.includes('REST APIs'), 'MERN, MongoDB, PostgreSQL, and REST APIs listed under current capabilities');
+assert(indexHtml.includes('FREELANCE DEVELOPER') && indexHtml.includes('TECHNICAL MEMBER · COMPUTER SOCIETY OF INDIA'), 'Freelance Developer & Computer Society of India Technical Member experience present');
+assert(indexHtml.includes('Java · Spring Boot') && indexHtml.includes('Actively Learning'), 'Java, Spring Boot, and Cloud clearly separated under Actively Learning');
+assert(indexHtml.includes('MongoDB') && indexHtml.includes('PostgreSQL') && indexHtml.includes('RESTful APIs'), 'MERN, MongoDB, PostgreSQL, and RESTful APIs listed under current capabilities');
 assert(indexHtml.includes('4th Position Among 68 Teams') && indexHtml.includes('TCS AI HACKATHON 2026') && indexHtml.includes('Team 404-NOT FOUND'), 'SIH 2026 (4th/68), TCS AI Hackathon Finalist, and ISRO Team 404-NOT FOUND milestones present');
 assert(!/\bFigma\b/i.test(indexHtml) && !indexHtml.includes('3+ Years') && !indexHtml.includes('Creative Developer & Designer'), 'Removed Figma, UI/UX Designer framing, and inaccurate 3+ Years claim');
+
+// 9. Check strict 4-second page loader, hero lag guards, polished copy, and post-hero sideline + letter animations
+assert(indexHtml.includes('id="loader-progress-pct"') && styleCss.includes('loaderFill4s 4s linear forwards') && scriptJs.includes('const LOADER_DURATION_MS = 4000;'), 'Strict 4-second page loader configured across HTML, CSS, and JS');
+assert(indexHtml.includes('id="side-telemetry-rail"') && styleCss.includes('.side-telemetry-rail.rail-visible') && styleCss.includes('.char-mask'), 'Post-hero left sideline telemetry spine and per-letter kinetic CSS rules configured');
+assert(scriptJs.includes('initOffscreenAnimationPause') && scriptJs.includes('splitHeadingChars') && styleCss.includes('body.in-hero .custom-cursor'), 'Hero lag elimination guards and post-hero kinetic letter animations configured in script.js');
+assert(!indexHtml.includes('MUMBAI, IN ') && !indexHtml.includes('LIVE APP') && !indexHtml.includes('LET&#39;S BUILD SOMETHING Practical'), 'Removed cramped abbreviations and casual phrasing from index.html');
+assert(!indexHtml.includes('translate(-50%, 0)'), 'Removed conflicting horizontal translate inside scroll-hint bounce keyframe');
 
 console.log(`\nResults: ${passed} passed, ${failed} failed.`);
 if (failed > 0) {
